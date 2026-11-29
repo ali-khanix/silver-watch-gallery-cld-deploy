@@ -81,7 +81,7 @@ const Footer = async () => {
           </div>
 
           <div className="flex flex-col gap-2">
-            <h1>ما را دنبال کنید</h1>
+            <h2>ما را دنبال کنید</h2>
 
             <div className="flex gap-3">
               {socialLinks.map(({ name, href, icon: Icon }) => (
@@ -100,7 +100,7 @@ const Footer = async () => {
           </div>
 
           <div className="flex flex-col gap-2">
-            <h1>{staticFooterLinks[0].title}</h1>
+            <h2>{staticFooterLinks[0].title}</h2>
             <ul className="flex flex-col gap-1">
               {staticFooterLinks[0].subTitle.map((item) => (
                 <li key={item.value}>
@@ -117,7 +117,7 @@ const Footer = async () => {
 
           {categories.length > 0 && (
             <div className="flex flex-col gap-2">
-              <h1>لینک های کاربران</h1>
+              <h2>لینک های کاربران</h2>
               <ul className="flex flex-col gap-1">
                 {categories.map((category) => (
                   <li key={category.id}>
@@ -142,7 +142,7 @@ const Footer = async () => {
           )}
 
           <div className="flex flex-col gap-2">
-            <h1>{staticFooterLinks[1].title}</h1>
+            <h2>{staticFooterLinks[1].title}</h2>
             <ul className="flex flex-col gap-1">
               {staticFooterLinks[1].subTitle.map((item) => (
                 <li key={item.value}>
