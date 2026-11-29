@@ -35,9 +35,8 @@ export async function POST(req: Request) {
     (acc: number, item: any) => acc + item.price * item.quantity,
     0
   );
-  const discount = Math.round(subtotal * 0.1);
   const shippingCost = 0;
-  const total = subtotal - discount + shippingCost;
+  const total = subtotal + shippingCost;
 
   const order = await prisma.order.create({
     data: {
@@ -48,7 +47,7 @@ export async function POST(req: Request) {
       address: shipping.address,
       city: shipping.city,
       subtotal,
-      discount,
+      discount: 0,
       shipping: shippingCost,
       total,
       items: {

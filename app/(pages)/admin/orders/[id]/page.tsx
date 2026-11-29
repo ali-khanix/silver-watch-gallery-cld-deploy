@@ -82,10 +82,6 @@ export default async function AdminOrderDetailPage({ params }: Props) {
           <span>{order.subtotal.toLocaleString()} تومان</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-zinc-500">تخفیف</span>
-          <span>{order.discount.toLocaleString()} تومان</span>
-        </div>
-        <div className="flex justify-between">
           <span className="text-zinc-500">هزینه ارسال</span>
           <span>{order.shipping.toLocaleString()} تومان</span>
         </div>
