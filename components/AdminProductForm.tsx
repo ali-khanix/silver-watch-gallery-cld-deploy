@@ -205,7 +205,7 @@ const AdminProductForm = ({
     toast.success(isEditMode ? "محصول ویرایش شد" : "محصول اضافه شد");
 
     if (isEditMode) {
-      router.push("/admin");
+      router.push("/admin/products");
       router.refresh();
     } else {
       reset({ variants: [{ color: "#000000" }] });

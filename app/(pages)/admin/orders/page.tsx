@@ -17,7 +17,7 @@ export default async function AdminOrdersPage() {
   });
 
   return (
-    <div dir="rtl" className="max-w-4xl mx-auto py-10 px-4">
+    <div dir="rtl" className="max-w-3xl">
       <h1 className="text-xl font-bold mb-6">سفارش ها ({orders.length})</h1>
 
       {orders.length === 0 ? (

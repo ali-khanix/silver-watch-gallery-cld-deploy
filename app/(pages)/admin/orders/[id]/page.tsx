@@ -20,7 +20,7 @@ export default async function AdminOrderDetailPage({ params }: Props) {
   }
 
   return (
-    <div dir="rtl" className="max-w-2xl mx-auto py-10 px-4">
+    <div dir="rtl" className="max-w-2xl">
       <h1 className="text-xl font-bold mb-1">جزئیات سفارش</h1>
       <AdminOrderActions orderId={order.id} currentStatus={order.status} />
       <p className="text-zinc-500 text-sm mb-8">شماره: {order.id}</p>

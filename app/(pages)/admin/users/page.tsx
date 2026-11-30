@@ -13,7 +13,7 @@ export default async function AdminUsersPage() {
     orders.filter((o) => statuses.includes(o.status)).length;
 
   return (
-    <div dir="rtl" className="max-w-4xl mx-auto py-10 px-4">
+    <div dir="rtl" className="max-w-3xl">
       <h1 className="text-xl font-bold mb-6">کاربران ({users.length})</h1>
 
       {users.length === 0 ? (

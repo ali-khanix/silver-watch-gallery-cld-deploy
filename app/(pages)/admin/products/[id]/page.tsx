@@ -20,7 +20,7 @@ export default async function EditProductPage({ params }: Props) {
   }
 
   return (
-    <div dir="rtl" className="max-w-2xl mx-auto py-10 px-4">
+    <div dir="rtl" className="max-w-2xl">
       <h1 className="text-xl font-bold mb-6">ویرایش محصول</h1>
       <AdminProductForm
         categories={categories}
