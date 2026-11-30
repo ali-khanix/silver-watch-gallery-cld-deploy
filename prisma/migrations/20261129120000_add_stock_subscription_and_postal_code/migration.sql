@@ -1,6 +1,3 @@
--- AlterTable
-ALTER TABLE "Order" ADD COLUMN "postalCode" TEXT NOT NULL DEFAULT '';
-
 -- CreateTable
 CREATE TABLE "StockSubscription" (
     "id" TEXT NOT NULL,
