@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { notifyBackInStock } from "@/lib/sms";
 
 export async function GET(
   req: Request,
@@ -43,6 +44,10 @@ export async function PUT(
   }
 
   try {
+    const before = await prisma.product.findUnique({
+      where: { id },
+      select: { inStock: true },
+    });
     const product = await prisma.product.update({
       where: { id },
       data: {
@@ -61,6 +66,10 @@ export async function PUT(
         inStock: inStock ?? true,
       },
     });
+    // Out of stock -> in stock: tell the users who asked to be notified.
+    if (before && !before.inStock && product.inStock) {
+      await notifyBackInStock(product.id);
+    }
     return NextResponse.json(product);
   } catch {
     return NextResponse.json(

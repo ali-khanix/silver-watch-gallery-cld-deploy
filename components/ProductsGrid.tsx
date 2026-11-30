@@ -24,7 +24,6 @@ const ProductsGrid = async ({
   const genders = gender ? gender.split(",").filter(Boolean) : [];
 
   const where: Prisma.ProductWhereInput = {
-    inStock: true,
     ...(categorySlug ? { category: { slug: categorySlug } } : {}),
     ...(brandSlug ? { brand: { slug: brandSlug } } : {}),
     ...(discountedOnly ? { offer: { not: null } } : {}),

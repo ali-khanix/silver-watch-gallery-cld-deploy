@@ -81,10 +81,6 @@ export default async function AdminOrderDetailPage({ params }: Props) {
           <span className="text-zinc-500">جمع خرید</span>
           <span>{order.subtotal.toLocaleString()} تومان</span>
         </div>
-        <div className="flex justify-between">
-          <span className="text-zinc-500">هزینه ارسال</span>
-          <span>{order.shipping.toLocaleString()} تومان</span>
-        </div>
         <hr className="border-zinc-200" />
         <div className="flex justify-between font-semibold">
           <span>جمع کل</span>

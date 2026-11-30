@@ -7,13 +7,16 @@ import { toast } from "react-toastify";
 import useCartStore from "@/stores/cartStore";
 import { ProductType } from "@/lib/schema";
 import { ShoppingCart, Pencil } from "lucide-react";
+import NotifyMeButton from "./NotifyMeButton";
 
 const ProductDetail = ({
   product,
   isAdmin = false,
+  initialSubscribed = false,
 }: {
   product: ProductType;
   isAdmin?: boolean;
+  initialSubscribed?: boolean;
 }) => {
   const [color, setColor] = useState(product.colors[0]);
   const [activeImage, setActiveImage] = useState(0);
@@ -57,8 +60,15 @@ const ProductDetail = ({
               alt={product.name}
               fill
               priority
-              className="object-cover"
+              className={`object-cover ${
+                product.inStock ? "" : "opacity-60 grayscale"
+              }`}
             />
+            {!product.inStock && (
+              <span className="absolute top-3 right-3 bg-zinc-800 text-white text-xs rounded-full px-3 py-1">
+                ناموجود
+              </span>
+            )}
           </div>
 
           {images.length > 1 && (
@@ -167,13 +177,21 @@ const ProductDetail = ({
             </div>
           )}
 
-          <button
-            onClick={handleAdd}
-            className="bg-zinc-950 text-white rounded-full p-3 flex items-center justify-center gap-2 w-full sm:w-fit sm:px-8 cursor-pointer"
-          >
-            <span>افزودن به سبد</span>
-            <ShoppingCart />
-          </button>
+          {product.inStock ? (
+            <button
+              onClick={handleAdd}
+              className="bg-zinc-950 text-white rounded-full p-3 flex items-center justify-center gap-2 w-full sm:w-fit sm:px-8 cursor-pointer"
+            >
+              <span>افزودن به سبد</span>
+              <ShoppingCart />
+            </button>
+          ) : (
+            <NotifyMeButton
+              productId={product.id}
+              initialSubscribed={initialSubscribed}
+              className="w-full sm:w-fit sm:px-8"
+            />
+          )}
         </div>
       </div>
 

@@ -48,7 +48,21 @@ model Product {
   createdAt        DateTime @default(now())
   brand            Brand?   @relation(fields: [brandId], references: [id])
   brandId          String?
+  stockSubscriptions StockSubscription[]
 }
+
+// "موجود شد خبرم کن" requests. Rows are deleted once the user has been notified.
+model StockSubscription {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([productId, userId])
+}
+
 
 model HeroSlide {
   id        String   @id @default(cuid())
@@ -116,6 +130,7 @@ model User {
   createdAt DateTime  @default(now())
   sessions  Session[]
   orders    Order[]
+  stockSubscriptions StockSubscription[]
 }
 
 model Session {

@@ -10,7 +10,6 @@ const ProductsList = async ({
 }) => {
   const rows = await prisma.product.findMany({
     where: {
-      inStock: true,
       ...(discountedOnly ? { offer: { not: null } } : {}),
     },
     include: { category: true, brand: true },

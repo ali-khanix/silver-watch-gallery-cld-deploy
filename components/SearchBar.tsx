@@ -127,7 +127,7 @@ const SearchBar = ({
                     </span>
                     <span className="text-xs text-zinc-500 flex items-center gap-2">
                       {product.price.toLocaleString()} تومان
-                      {isAdmin && !product.inStock && (
+                      {!product.inStock && (
                         <span className="text-red-500">ناموجود</span>
                       )}
                     </span>

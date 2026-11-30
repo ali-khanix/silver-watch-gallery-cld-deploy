@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/auth";
 import { ProductType } from "@/lib/schema";
 import ProductDetail from "@/components/ProductDetail";
 import { normalizeImages } from "@/lib/normalize-images";
@@ -89,6 +90,13 @@ export default async function ProductPage({ params }: Props) {
 
   const isAdmin = cookieStore.get("admin_auth")?.value === "true";
 
+  const user = row.inStock ? null : await getCurrentUser();
+  const subscription = user
+    ? await prisma.stockSubscription.findUnique({
+        where: { productId_userId: { productId: row.id, userId: user.id } },
+      })
+    : null;
+
   const product = {
     ...(row as unknown as ProductType),
     images: normalizeImages((row as any).images),
@@ -105,7 +113,11 @@ export default async function ProductPage({ params }: Props) {
           __html: JSON.stringify(jsonLd),
         }}
       />
-      <ProductDetail product={product} isAdmin={isAdmin} />
+      <ProductDetail
+        product={product}
+        isAdmin={isAdmin}
+        initialSubscribed={!!subscription}
+      />
     </div>
   );
 }

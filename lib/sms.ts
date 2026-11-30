@@ -77,3 +77,32 @@ export async function cancelScheduledSms(packId: string) {
 
   return data.data as { returnedCreditCount: number; smsCount: number };
 }
+
+// Notifies everyone who clicked "موجود شد خبرم کن" for a product.
+// Deletes their subscriptions afterwards so each request fires only once.
+// Never throws: a failed SMS must not break saving the product.
+export async function notifyBackInStock(productId: string) {
+  const { prisma } = await import("./prisma");
+
+  const subs = await prisma.stockSubscription.findMany({
+    where: { productId },
+    include: { user: { select: { phone: true } }, product: true },
+  });
+  if (subs.length === 0) return;
+
+  const { name, slug } = subs[0].product;
+  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "";
+  const text = `گالری ساعت سیلور\nمحصول «${name}» موجود شد.\n${base}/products/${slug}`;
+  const mobiles = subs.map((s) => s.user.phone);
+  const lineNumber = Number(process.env.SMS_IR_LINE_NUMBER);
+
+  try {
+    for (let i = 0; i < mobiles.length; i += 100) {
+      await sendBulkSms(mobiles.slice(i, i + 100), text, lineNumber);
+    }
+    await prisma.stockSubscription.deleteMany({ where: { productId } });
+  } catch (err) {
+    // Keep the subscriptions so a later save can retry.
+    console.error("Back-in-stock SMS failed:", err);
+  }
+}

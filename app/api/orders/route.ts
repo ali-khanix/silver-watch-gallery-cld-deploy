@@ -35,8 +35,7 @@ export async function POST(req: Request) {
     (acc: number, item: any) => acc + item.price * item.quantity,
     0
   );
-  const shippingCost = 0;
-  const total = subtotal + shippingCost;
+  const total = subtotal;
 
   const order = await prisma.order.create({
     data: {
@@ -48,7 +47,7 @@ export async function POST(req: Request) {
       city: shipping.city,
       subtotal,
       discount: 0,
-      shipping: shippingCost,
+      shipping: 0,
       total,
       items: {
         create: items.map((item: any) => ({

@@ -5,6 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import NotifyMeButton from "./NotifyMeButton";
 import { toast } from "react-toastify";
 
 const ProductCard = ({ product }: { product: ProductType }) => {
@@ -38,7 +39,11 @@ const ProductCard = ({ product }: { product: ProductType }) => {
   }
 
   return (
-    <div className="rounded-3xl overflow-hidden bg-white flex flex-col p-2 sm:mx-0 sm:px-4 sm:py-4 sm:my-4 hover:-translate-y-1 transition-all duration-300 hover:bg-zinc-50">
+    <div
+      className={`rounded-3xl overflow-hidden bg-white flex flex-col p-2 sm:mx-0 sm:px-4 sm:py-4 sm:my-4 hover:-translate-y-1 transition-all duration-300 hover:bg-zinc-50 ${
+        product.inStock ? "" : "opacity-60 grayscale"
+      }`}
+    >
       <div className="relative aspect-3/4 ">
         <Link href={`/products/${product.slug}`} className="w-full ">
           <Image
@@ -96,13 +101,17 @@ const ProductCard = ({ product }: { product: ProductType }) => {
             </span>
           </div>
 
-          <button
-            onClick={handleAddToCart}
-            className="bg-zinc-950 rounded-full p-3 flex items-center justify-center  gap-1 mx-auto cursor-pointer w-full sm:h-full text-white hover:bg-zinc-800"
-          >
-            <span>افزودن</span>
-            <ShoppingCart />
-          </button>
+          {product.inStock ? (
+            <button
+              onClick={handleAddToCart}
+              className="bg-zinc-950 rounded-full p-3 flex items-center justify-center  gap-1 mx-auto cursor-pointer w-full sm:h-full text-white hover:bg-zinc-800"
+            >
+              <span>افزودن</span>
+              <ShoppingCart />
+            </button>
+          ) : (
+            <NotifyMeButton productId={product.id} className="w-full text-sm" />
+          )}
         </div>
       </div>
     </div>
