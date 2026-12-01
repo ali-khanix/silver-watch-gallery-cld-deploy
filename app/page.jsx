@@ -46,6 +46,8 @@ export default async function Home() {
           __html: JSON.stringify(websiteJsonLd),
         }}
       />
+
+      <h1 className="sr-only">گالری ساعت سیلور</h1>
       <HeroCarousel slides={heroSlides} />
 
       <section id="products" className="mt-10">
@@ -103,7 +105,7 @@ export default async function Home() {
 
       <section id="products" className="mt-10">
         <div className="flex justify-between items-center mx-3 sm:mx-0 mb-4">
-          <h2 className="font-bold text-[18px]">ساعت های دارای تخفیف</h2>
+          <h3 className="font-bold text-[18px]">ساعت های دارای تخفیف</h3>
           <Link href={"/offers"} className="underline">
             مشاهده همه
           </Link>

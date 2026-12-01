@@ -56,7 +56,7 @@ const Footer = async () => {
             <Link href={"/"}>
               <Image src={"/logo.png"} width={100} height={105} alt="logo" />
             </Link>
-            <h2>شعبه مرکزی</h2>
+            <h3>شعبه مرکزی</h3>
             <p className="text-zinc-400">
               فردیس، بین کانال و فلکه دوم، نبش خیابان هجدهم، پلاک 1069، فروشگاه
               ساعت سیلور، صمدی
@@ -68,7 +68,7 @@ const Footer = async () => {
               <a href="tel:+989121497245">1497245-0912</a>
             </p>
 
-            <h2>شعبه فردیس</h2>
+            <h3>شعبه فردیس</h3>
             <p className="text-zinc-400">
               فردیس، نرسیده به کانال، رو به روی ایستگاه اتوبوس، طبقه همکف، پاساژ
               نظری، پلاک 35
@@ -81,7 +81,7 @@ const Footer = async () => {
           </div>
 
           <div className="flex flex-col gap-2">
-            <h2>ما را دنبال کنید</h2>
+            <h3>ما را دنبال کنید</h3>
 
             <div className="flex gap-3">
               {socialLinks.map(({ name, href, icon: Icon }) => (
@@ -100,7 +100,7 @@ const Footer = async () => {
           </div>
 
           <div className="flex flex-col gap-2">
-            <h2>{staticFooterLinks[0].title}</h2>
+            <h3>{staticFooterLinks[0].title}</h3>
             <ul className="flex flex-col gap-1">
               {staticFooterLinks[0].subTitle.map((item) => (
                 <li key={item.value}>
@@ -117,7 +117,7 @@ const Footer = async () => {
 
           {categories.length > 0 && (
             <div className="flex flex-col gap-2">
-              <h2>لینک های کاربران</h2>
+              <h3>لینک های کاربران</h3>
               <ul className="flex flex-col gap-1">
                 {categories.map((category) => (
                   <li key={category.id}>
@@ -142,7 +142,7 @@ const Footer = async () => {
           )}
 
           <div className="flex flex-col gap-2">
-            <h2>{staticFooterLinks[1].title}</h2>
+            <h3>{staticFooterLinks[1].title}</h3>
             <ul className="flex flex-col gap-1">
               {staticFooterLinks[1].subTitle.map((item) => (
                 <li key={item.value}>
