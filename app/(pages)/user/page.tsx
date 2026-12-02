@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import Link from "next/link";
 import EditProfileForm from "@/components/EditProfileForm";
 import { getOrderStatusCounts } from "@/lib/order-status";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default async function UserPage() {
   const user = await getCurrentUser();
@@ -14,6 +15,11 @@ export default async function UserPage() {
 
   return (
     <div dir="rtl" className="max-w-2xl mx-auto py-10 px-4">
+      <Breadcrumbs
+        className="mb-4"
+        structuredData={false}
+        items={[{ label: "حساب کاربری" }]}
+      />
       <div className="bg-zinc-100 rounded-2xl p-6 mb-6">
         <p className="text-sm text-zinc-500 mb-1">
           {user.name ? "نام" : "نام تایید نشده"}

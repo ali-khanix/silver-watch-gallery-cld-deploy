@@ -5,6 +5,7 @@ import ProductsGrid from "@/components/ProductsGrid";
 import ProductsSortDropdown from "@/components/ProductsSortDropdown";
 import ProductsFilterSidebar from "@/components/ProductsFilterSidebar";
 import Image from "next/image";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -30,6 +31,10 @@ export default async function BrandPage({ params, searchParams }: Props) {
 
   return (
     <div dir="rtl" className="py-8 mx-3 sm:mx-0">
+      <Breadcrumbs
+        className="mb-4"
+        items={[{ label: "برندها", href: "/brands" }, { label: brand.name }]}
+      />
       <div className="flex items-center gap-3 mb-6">
         {brand.logo && (
           <div className="relative w-12 h-12 shrink-0">

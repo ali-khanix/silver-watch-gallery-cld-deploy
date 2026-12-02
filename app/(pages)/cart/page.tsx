@@ -12,6 +12,7 @@ import { toast } from "react-toastify";
 import { useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 const colorTranslations: Record<string, string> = {
   blue: "آبی",
@@ -87,6 +88,11 @@ const CartPage = () => {
 
   return (
     <div dir="rtl" className="max-w-4xl mx-auto py-10 px-4">
+      <Breadcrumbs
+        className="mb-4"
+        structuredData={false}
+        items={[{ label: "سبد خرید" }]}
+      />
       <h1 className="text-2xl font-medium mb-8">سبد خرید شما</h1>
 
       <div className="flex flex-col lg:flex-row gap-8">

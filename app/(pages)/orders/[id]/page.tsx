@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import Image from "next/image";
 import PayButton from "@/components/PayButton";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -27,6 +28,15 @@ export default async function OrderDetailPage({ params }: Props) {
 
   return (
     <div dir="rtl" className="max-w-2xl mx-auto py-10 px-4">
+      <Breadcrumbs
+        className="mb-4"
+        structuredData={false}
+        items={[
+          { label: "حساب کاربری", href: "/user" },
+          { label: "سفارش ها", href: "/orders" },
+          { label: "جزئیات سفارش" },
+        ]}
+      />
       <h1 className="text-xl font-bold mb-2">سفارش ثبت شد</h1>
       <p className="text-zinc-500 text-sm mb-4">شماره سفارش: {order.id}</p>
 

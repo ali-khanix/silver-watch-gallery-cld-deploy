@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import ProductsGrid from "@/components/ProductsGrid";
 import ProductsSortDropdown from "@/components/ProductsSortDropdown";
 import ProductsFilterSidebar from "@/components/ProductsFilterSidebar";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { prisma } from "@/lib/prisma";
 
 type Props = {
   searchParams: Promise<{
@@ -18,8 +20,23 @@ export default async function ProductsPage({ searchParams }: Props) {
   const { category, gender, discounted, minPrice, maxPrice, sort } =
     await searchParams;
 
+  const categoryRow = category
+    ? await prisma.category.findUnique({
+        where: { slug: category },
+        select: { name: true },
+      })
+    : null;
+
   return (
     <div dir="rtl" className="py-8 mx-3 sm:mx-0">
+      <Breadcrumbs
+        className="mb-4"
+        items={
+          categoryRow
+            ? [{ label: "محصولات", href: "/products" }, { label: categoryRow.name }]
+            : [{ label: "محصولات" }]
+        }
+      />
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-xl font-bold">همه محصولات</h1>
         <Suspense fallback={null}>

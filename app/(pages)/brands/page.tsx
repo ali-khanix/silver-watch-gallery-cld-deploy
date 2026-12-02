@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default async function BrandsPage() {
   const brands = await prisma.brand.findMany({ orderBy: { name: "asc" } });
 
   return (
     <div dir="rtl" className="py-8 mx-3 sm:mx-0">
+      <Breadcrumbs className="mb-4" items={[{ label: "برندها" }]} />
       <h1 className="text-xl font-bold mb-6">برند ها</h1>
 
       {brands.length === 0 ? (

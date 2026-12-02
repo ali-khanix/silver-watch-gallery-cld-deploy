@@ -6,6 +6,7 @@ import { ProductType } from "@/lib/schema";
 import ProductDetail from "@/components/ProductDetail";
 import { normalizeImages } from "@/lib/normalize-images";
 import { buildProductJsonLd } from "@/lib/structured-data";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -112,6 +113,17 @@ export default async function ProductPage({ params }: Props) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd),
         }}
+      />
+      <Breadcrumbs
+        className="mx-3 sm:mx-0 mb-6"
+        items={[
+          { label: "محصولات", href: "/products" },
+          {
+            label: row.category.name,
+            href: `/products?category=${row.category.slug}`,
+          },
+          { label: row.name },
+        ]}
       />
       <ProductDetail
         product={product}

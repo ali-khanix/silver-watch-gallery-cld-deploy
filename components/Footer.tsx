@@ -22,14 +22,10 @@ const staticFooterLinks = [
 const socialLinks = [
   {
     name: "Instagram 1",
-    href: "https://instagram.com/silver_watch_gallery/",
+    href: "https://instagram.com/silverwatch1_/",
     icon: FaInstagram,
   },
-  {
-    name: "Instagram 2",
-    href: "https://instagram.com/silver3_watch_gallery",
-    icon: FaInstagram,
-  },
+
   {
     name: "Telegram",
     href: "https://t.me/silverwatchgallery",

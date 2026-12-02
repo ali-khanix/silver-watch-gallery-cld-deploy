@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default async function OrdersPage() {
   const user = await getCurrentUser();
@@ -18,6 +19,11 @@ export default async function OrdersPage() {
 
   return (
     <div dir="rtl" className="max-w-2xl mx-auto py-10 px-4">
+      <Breadcrumbs
+        className="mb-4"
+        structuredData={false}
+        items={[{ label: "حساب کاربری", href: "/user" }, { label: "سفارش ها" }]}
+      />
       <h1 className="text-xl font-bold mb-6">سفارش های من</h1>
 
       {orders.length === 0 ? (
