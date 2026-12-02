@@ -52,7 +52,10 @@ const Footer = async () => {
     <footer className=" bg-zinc-950">
       <div className="p-8 flex justify-between items-center sm:px-0 sm:max-w-xl md:max-w-2xl lg:max-w-3xl xl:max-w-6xl mx-auto text-white">
         <div className="flex flex-col gap-8 sm:gap-4 sm:flex-row w-full justify-between">
-          <div className="sm:max-w-[25%] flex flex-col gap-2 border-b sm:border-b-0 pb-2">
+          <div
+            data-nosnippet
+            className="sm:max-w-[25%] flex flex-col gap-2 border-b sm:border-b-0 pb-2"
+          >
             <Link href={"/"}>
               <Image src={"/logo.png"} width={100} height={105} alt="logo" />
             </Link>
@@ -74,7 +77,7 @@ const Footer = async () => {
               نظری، پلاک 35
               <br />
               شماره تماس:
-              <a href="tel:+9836557863"> 36557863-026</a>
+              <a href="tel:+982636557863"> 36557863-026</a>
               <br />
               صمدی: <a href="tel:+989121497245">1497245-0912</a>
             </p>

@@ -4,6 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
+export const metadata = {
+  title: {
+    absolute: "گالری ساعت سیلور | خرید ساعت مچی مردانه و زنانه در فردیس",
+  },
+  description:
+    "گالری ساعت سیلور در فردیس؛ خرید ساعت مچی مردانه و زنانه از برندهای مختلف. مشاهده قیمت و موجودی، ساعت‌های تخفیف‌دار و ثبت سفارش آنلاین.",
+  alternates: { canonical: "/" },
+};
+
 export default async function Home() {
   const heroSlides = await prisma.heroSlide.findMany({
     orderBy: { order: "asc" },
@@ -19,10 +28,50 @@ export default async function Home() {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "گالری ساعت سیلور",
-    url: "https://silverwatchgallery.com",
-    logo: "https://silverwatchgallery.com/logo.svg",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://silverwatchgallery.com/#org",
+        name: "گالری ساعت سیلور",
+        alternateName: "Silver Watch Gallery",
+        url: "https://silverwatchgallery.com",
+        logo: "https://silverwatchgallery.com/logo.png",
+        sameAs: [
+          "https://instagram.com/silver_watch_gallery/",
+          "https://instagram.com/silver3_watch_gallery",
+          "https://t.me/silverwatchgallery",
+        ],
+      },
+      {
+        "@type": "Store",
+        name: "گالری ساعت سیلور - شعبه مرکزی",
+        parentOrganization: { "@id": "https://silverwatchgallery.com/#org" },
+        image: "https://silverwatchgallery.com/images/hero-1.webp",
+        telephone: "+982636505796",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "بین کانال و فلکه دوم، نبش خیابان هجدهم، پلاک 1069",
+          addressLocality: "فردیس",
+          addressRegion: "البرز",
+          addressCountry: "IR",
+        },
+      },
+      {
+        "@type": "Store",
+        name: "گالری ساعت سیلور - شعبه فردیس",
+        parentOrganization: { "@id": "https://silverwatchgallery.com/#org" },
+        image: "https://silverwatchgallery.com/images/hero-1.webp",
+        telephone: "+982636557863",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            "نرسیده به کانال، روبه‌روی ایستگاه اتوبوس، پاساژ نظری، پلاک 35",
+          addressLocality: "فردیس",
+          addressRegion: "البرز",
+          addressCountry: "IR",
+        },
+      },
+    ],
   };
 
   const websiteJsonLd = {
@@ -47,7 +96,6 @@ export default async function Home() {
         }}
       />
 
-      <h1 className="sr-only">گالری ساعت سیلور</h1>
       <HeroCarousel slides={heroSlides} />
 
       <section id="products" className="mt-10">
@@ -111,6 +159,15 @@ export default async function Home() {
           </Link>
         </div>
         <ProductsList discountedOnly />
+      </section>
+
+      <section className="mt-10 mx-3 sm:mx-0 text-sm leading-7 text-zinc-600">
+        <h1 className="sr-only">گالری ساعت سیلور</h1>
+        <p>
+          گالری ساعت سیلور در فردیس، ساعت‌های مچی مردانه و زنانه را از برندهای
+          معتبر عرضه می‌کند. می‌توانید به‌صورت آنلاین سفارش دهید یا از دو شعبه
+          ما بازدید کنید.
+        </p>
       </section>
     </>
   );

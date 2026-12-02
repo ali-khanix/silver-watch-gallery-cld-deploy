@@ -9,7 +9,7 @@ import { AuthProvider } from "@/lib/AuthContext";
 
 export const metadata = {
   metadataBase: new URL("https://silverwatchgallery.com"),
-  title: "گالری ساعت سیلور",
+  title: { default: "گالری ساعت سیلور", template: "%s | گالری ساعت سیلور" },
   description: "فروشگاه ساعت های مردانه و زنانه",
   verification: {
     google: "lS2HhrlkBDWK3cRaFEEAJ1Uf0wydhjOTzTRCus1R3YI",
