@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
 import { AuthProvider } from "@/lib/AuthContext";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 export const metadata = {
   metadataBase: new URL("https://silverwatchgallery.com"),
@@ -46,7 +47,7 @@ export const dynamic = "force-dynamic";
 export default function RootLayout({ children }) {
   return (
     <AuthProvider>
-      <html lang="fa" dir="rtl">
+      <html lang="fa" dir="rtl" suppressHydrationWarning>
         <body className={`${iranYekan.className} antialiased bg-zinc-100`}>
           <Navbar />
           <div className="mx-auto p-4 pt-0.5 px-0 sm:max-w-xl  md:max-w-2xl lg:max-w-3xl xl:max-w-6xl">
@@ -56,6 +57,8 @@ export default function RootLayout({ children }) {
 
           <ToastContainer position="bottom-right" />
         </body>
+
+        <GoogleTagManager gtmId="GTM-TKD9M2GG" />
       </html>
     </AuthProvider>
   );
