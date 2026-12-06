@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // product images are served from /api/uploads, so Google must be allowed to fetch them
+        allow: ["/", "/api/uploads/"],
         disallow: ["/admin", "/admin-login", "/api"],
       },
     ],

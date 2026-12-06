@@ -1,12 +1,32 @@
 import { ProductType } from "@/lib/schema";
 
+const SITE_URL = "https://silverwatchgallery.com";
+
+// "/api/uploads/x.jpg" -> "https://silverwatchgallery.com/api/uploads/x.jpg"
+// Google needs absolute URLs; non-ASCII file names are percent-encoded by URL.
+const toAbsoluteUrl = (src: string): string | null => {
+  try {
+    return new URL(src, SITE_URL).href;
+  } catch {
+    return null;
+  }
+};
+
 export function buildProductJsonLd(product: ProductType, url: string) {
-  const allImages = Array.from(new Set(Object.values(product.images).flat()));
+  const allImages = Array.from(new Set(Object.values(product.images).flat()))
+    .map((src) => (src ? toAbsoluteUrl(src) : null))
+    .filter((src): src is string => Boolean(src));
+
+  // Google recommends a price validity date; a rolling 30 days is always in the future
+  const priceValidUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .split("T")[0];
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
+    url,
     image: allImages,
     description:
       product.description || product.shortDescription || product.name,
@@ -26,11 +46,13 @@ export function buildProductJsonLd(product: ProductType, url: string) {
       "@type": "Offer",
       url,
       priceCurrency: "IRR",
-      price: product.price * 10,
+      price: product.price * 10, // the site shows Toman, structured data uses Rial
+      priceValidUntil,
       availability: product.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: "گالری ساعت سیلور" },
     },
   };
 }

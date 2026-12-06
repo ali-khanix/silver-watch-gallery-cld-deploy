@@ -7,6 +7,7 @@ import ProductDetail from "@/components/ProductDetail";
 import { normalizeImages } from "@/lib/normalize-images";
 import { buildProductJsonLd } from "@/lib/structured-data";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { toMetaDescription } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -32,8 +33,8 @@ export async function generateMetadata({ params }: Props) {
   }
 
   const description =
-    row?.shortDescription ||
-    row?.description ||
+    toMetaDescription(row.description) ||
+    toMetaDescription(row.shortDescription) ||
     "مشاهده جزئیات این ساعت در گالری ساعت سیلور";
 
   const normalizedImage = normalizeImages(row.images as any);
@@ -42,7 +43,8 @@ export async function generateMetadata({ params }: Props) {
     "https://silverwatchgallery.com/images/hero-1.webp";
 
   const url = `https://silverwatchgallery.com/products/${slug}`;
-  const title = `${row.name} | گالری ساعت سیلور`;
+  const title = row.name;
+  const socialTitle = `${row.name} | گالری ساعت سیلور`; // Open Graph and Twitter don't use the template
 
   return {
     title,
@@ -51,7 +53,7 @@ export async function generateMetadata({ params }: Props) {
     openGraph: {
       type: "website",
       url,
-      title,
+      title: socialTitle,
       description,
       siteName: "Silver Watch Gallery",
       locale: "fa_IR",
