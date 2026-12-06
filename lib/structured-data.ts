@@ -22,6 +22,10 @@ export function buildProductJsonLd(product: ProductType, url: string) {
     .toISOString()
     .split("T")[0];
 
+  // Brand: English name for Google, Persian name kept as alternateName.
+  // Falls back to the Persian name when no English name has been entered yet.
+  const brandName = product.brand?.nameEn?.trim() || product.brand?.name;
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -32,7 +36,13 @@ export function buildProductJsonLd(product: ProductType, url: string) {
       product.description || product.shortDescription || product.name,
     sku: product.slug,
     ...(product.brand && {
-      brand: { "@type": "Brand", name: product.brand.name },
+      brand: {
+        "@type": "Brand",
+        name: brandName,
+        ...(product.brand.nameEn?.trim() && {
+          alternateName: product.brand.name,
+        }),
+      },
     }),
     ...(product.features &&
       product.features.length > 0 && {

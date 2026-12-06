@@ -9,6 +9,7 @@ export type CategoryType = {
 export type BrandType = {
   id: string;
   name: string;
+  nameEn?: string | null;
   slug: string;
 };
 

@@ -74,6 +74,14 @@ const AdminBrandForm = () => {
       </div>
       <div>
         <input
+          dir="ltr"
+          placeholder="نام انگلیسی (مثلا: Lucien Rochat) - برای گوگل"
+          className="border rounded-md p-2 w-full"
+          {...register("nameEn")}
+        />
+      </div>
+      <div>
+        <input
           placeholder="اسلاگ (مثلا: rolex)"
           className="border rounded-md p-2 w-full"
           {...register("slug")}

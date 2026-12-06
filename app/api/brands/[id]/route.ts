@@ -6,7 +6,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const { name, slug, logo } = await req.json();
+  const { name, nameEn, slug, logo } = await req.json();
 
   if (!name || !slug) {
     return NextResponse.json(
@@ -18,7 +18,7 @@ export async function PATCH(
   try {
     const brand = await prisma.brand.update({
       where: { id },
-      data: { name, slug, logo: logo ?? null },
+      data: { name, nameEn: nameEn?.trim() || null, slug, logo: logo ?? null },
     });
     return NextResponse.json(brand);
   } catch (err: any) {

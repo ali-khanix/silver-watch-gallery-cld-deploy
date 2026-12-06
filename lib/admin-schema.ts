@@ -43,6 +43,7 @@ export type ProductFormValues = z.output<typeof productFormSchema>;
 
 export const brandFormSchema = z.object({
   name: z.string().min(1, "نام برند الزامی است"),
+  nameEn: z.string().optional(),
   slug: z
     .string()
     .min(1, "اسلاگ الزامی است")

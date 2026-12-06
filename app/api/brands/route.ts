@@ -7,7 +7,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const { name, slug, logo } = await req.json();
+  const { name, nameEn, slug, logo } = await req.json();
 
   if (!name || !slug) {
     return NextResponse.json(
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
 
   try {
     const brand = await prisma.brand.create({
-      data: { name, slug, logo: logo || null },
+      data: { name, nameEn: nameEn?.trim() || null, slug, logo: logo || null },
     });
     return NextResponse.json(brand, { status: 201 });
   } catch {

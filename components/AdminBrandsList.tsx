@@ -13,7 +13,13 @@ import {
   X,
 } from "lucide-react";
 
-type Brand = { id: string; name: string; slug: string; logo: string | null };
+type Brand = {
+  id: string;
+  name: string;
+  nameEn: string | null;
+  slug: string;
+  logo: string | null;
+};
 
 const VISIBLE_COUNT = 5;
 
@@ -24,6 +30,7 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
   const [expanded, setExpanded] = useState(false);
 
   const [name, setName] = useState("");
+  const [nameEn, setNameEn] = useState("");
   const [slug, setSlug] = useState("");
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -32,6 +39,7 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
   const startEditing = (brand: Brand) => {
     setEditingId(brand.id);
     setName(brand.name);
+    setNameEn(brand.nameEn ?? "");
     setSlug(brand.slug);
     setLogoUrl(brand.logo);
   };
@@ -74,7 +82,7 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
     const res = await fetch(`/api/brands/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, slug, logo: logoUrl }),
+      body: JSON.stringify({ name, nameEn, slug, logo: logoUrl }),
     });
     setSaving(false);
 
@@ -168,6 +176,13 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
                   className="border rounded-md p-2 w-full"
                 />
                 <input
+                  dir="ltr"
+                  value={nameEn}
+                  onChange={(e) => setNameEn(e.target.value)}
+                  placeholder="نام انگلیسی (مثلا: Lucien Rochat)"
+                  className="border rounded-md p-2 w-full"
+                />
+                <input
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="اسلاگ"
@@ -211,7 +226,7 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
                   </div>
                 )}
                 <span>
-                  {b.name} ({b.slug})
+                  {b.name}{b.nameEn ? ` / ${b.nameEn}` : ""} ({b.slug})
                 </span>
               </div>
               <div className="flex items-center gap-3">
