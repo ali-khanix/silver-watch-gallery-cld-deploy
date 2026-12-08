@@ -1,4 +1,5 @@
 import { ProductType } from "@/lib/schema";
+import { stripLinks } from "@/lib/rich-text";
 
 const SITE_URL = "https://silverwatchgallery.com";
 
@@ -32,8 +33,9 @@ export function buildProductJsonLd(product: ProductType, url: string) {
     name: product.name,
     url,
     image: allImages,
-    description:
-      product.description || product.shortDescription || product.name,
+    description: stripLinks(
+      product.description || product.shortDescription || product.name
+    ),
     sku: product.slug,
     ...(product.brand && {
       brand: {

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Image from "next/image";
 import { X, Loader2, Upload } from "lucide-react";
+import AdminDescriptionField from "@/components/AdminDescriptionField";
 import {
   productFormSchema,
   ProductFormInput,
@@ -59,6 +60,8 @@ const AdminProductForm = ({
     handleSubmit,
     control,
     reset,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ProductFormInput, any, ProductFormValues>({
     resolver: zodResolver(productFormSchema),
@@ -250,10 +253,12 @@ const AdminProductForm = ({
         {...register("features")}
       />
 
-      <textarea
-        placeholder="توضیحات کامل"
-        className="border rounded-md p-2 w-full"
-        {...register("description")}
+      <AdminDescriptionField
+        registration={register("description")}
+        getValue={() => getValues("description") ?? ""}
+        setValue={(value) =>
+          setValue("description", value, { shouldDirty: true })
+        }
       />
 
       <div className="flex gap-3">

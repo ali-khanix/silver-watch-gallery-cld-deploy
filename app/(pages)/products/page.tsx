@@ -4,6 +4,7 @@ import ProductsSortDropdown from "@/components/ProductsSortDropdown";
 import ProductsFilterSidebar from "@/components/ProductsFilterSidebar";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { prisma } from "@/lib/prisma";
+import type { Metadata } from "next";
 
 type Props = {
   searchParams: Promise<{
@@ -15,6 +16,29 @@ type Props = {
     sort?: string;
   }>;
 };
+
+export async function generateMetadata({
+  // ← ADD this whole function
+  searchParams,
+}: Props): Promise<Metadata> {
+  const { category } = await searchParams;
+  const categoryRow = category
+    ? await prisma.category.findUnique({
+        where: { slug: category },
+        select: { name: true },
+      })
+    : null;
+
+  return {
+    title: categoryRow?.name ?? "همه محصولات",
+    // each category keeps its own canonical; price, sort and other filters point to /products
+    alternates: {
+      canonical: category
+        ? `/products?category=${encodeURIComponent(category)}`
+        : "/products",
+    },
+  };
+}
 
 export default async function ProductsPage({ searchParams }: Props) {
   const { category, gender, discounted, minPrice, maxPrice, sort } =
@@ -33,7 +57,10 @@ export default async function ProductsPage({ searchParams }: Props) {
         className="mb-4"
         items={
           categoryRow
-            ? [{ label: "محصولات", href: "/products" }, { label: categoryRow.name }]
+            ? [
+                { label: "محصولات", href: "/products" },
+                { label: categoryRow.name },
+              ]
             : [{ label: "محصولات" }]
         }
       />

@@ -1,11 +1,13 @@
+import { stripLinks } from "@/lib/rich-text";
+
 // Cleans text and cuts it to at most `max` characters (the "…" counts toward the limit)
 export function toMetaDescription(
   text: string | null | undefined,
-  max = 165,
+  max = 165
 ): string {
   if (!text) return "";
 
-  const clean = text
+  const clean = stripLinks(text) // "[text](url)" -> "text"
     .replace(/<[^>]*>/g, " ") // strip any HTML tags
     .replace(/\s+/g, " ") // collapse newlines and extra spaces
     .trim();

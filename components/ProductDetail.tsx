@@ -8,6 +8,7 @@ import useCartStore from "@/stores/cartStore";
 import { ProductType } from "@/lib/schema";
 import { ShoppingCart, Pencil } from "lucide-react";
 import NotifyMeButton from "./NotifyMeButton";
+import RichDescription from "./RichDescription";
 
 const ProductDetail = ({
   product,
@@ -138,9 +139,10 @@ const ProductDetail = ({
                 <h2 className="text-sm font-medium text-zinc-900 mb-2">
                   توضیحات محصول
                 </h2>
-                <p className="text-zinc-600 leading-8 text-sm">
-                  {product.description}
-                </p>
+                <RichDescription
+                  text={product.description}
+                  className="text-zinc-600 leading-8 text-sm"
+                />
               </div>
             </>
           )}

@@ -43,12 +43,13 @@ export async function generateMetadata({ params }: Props) {
     "https://silverwatchgallery.com/images/hero-1.webp";
 
   const url = `https://silverwatchgallery.com/products/${slug}`;
-  const title = row.name;
-  const socialTitle = `${row.name} | گالری ساعت سیلور`; // Open Graph and Twitter don't use the template
+  const pageTitle = row.name; // the layout template adds the site name
+  const socialTitle = `${row.name} | گالری ساعت سیلور`; // Open Graph and Twitter ignore the template
 
   return {
-    title,
+    title: pageTitle,
     description,
+    alternates: { canonical: `/products/${slug}` }, // ← the canonical
 
     openGraph: {
       type: "website",
@@ -69,9 +70,9 @@ export async function generateMetadata({ params }: Props) {
 
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
-      image: [firstImage],
+      images: [firstImage],
     },
   };
 }
