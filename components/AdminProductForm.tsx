@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
@@ -8,6 +8,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { X, Loader2, Upload } from "lucide-react";
 import AdminDescriptionField from "@/components/AdminDescriptionField";
+import PriceInput from "@/components/PriceInput";
+import { toLatinDigits } from "@/lib/bidi";
 import {
   productFormSchema,
   ProductFormInput,
@@ -173,7 +175,7 @@ const AdminProductForm = ({
     });
 
     const payload = {
-      name: values.name,
+      name: toLatinDigits(values.name),
       slug: values.slug,
       shortDescription: values.shortDescription,
       description: values.description,
@@ -227,6 +229,9 @@ const AdminProductForm = ({
         {errors.name && (
           <p className="text-red-500 text-sm">{errors.name.message}</p>
         )}
+        <p className="text-xs text-zinc-500">
+          ارقام فارسی هنگام ذخیره به انگلیسی تبدیل می‌شوند (مثلا ۸۸۳۷-۱ می‌شود 8837-1)
+        </p>
       </div>
 
       <div>
@@ -263,22 +268,36 @@ const AdminProductForm = ({
 
       <div className="flex gap-3">
         <div className="flex-1">
-          <input
-            type="number"
-            placeholder="قیمت (تومان)"
-            className="border rounded-md p-2 w-full"
-            {...register("price")}
+          <Controller
+            name="price"
+            control={control}
+            render={({ field }) => (
+              <PriceInput
+                name={field.name}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                placeholder="قیمت (تومان)"
+              />
+            )}
           />
           {errors.price && (
             <p className="text-red-500 text-sm">{errors.price.message}</p>
           )}
         </div>
         <div className="flex-1">
-          <input
-            type="number"
-            placeholder="قیمت قبل از تخفیف (اختیاری)"
-            className="border rounded-md p-2 w-full"
-            {...register("offer")}
+          <Controller
+            name="offer"
+            control={control}
+            render={({ field }) => (
+              <PriceInput
+                name={field.name}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                placeholder="قیمت قبل از تخفیف (اختیاری)"
+              />
+            )}
           />
         </div>
       </div>

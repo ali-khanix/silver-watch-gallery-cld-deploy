@@ -13,6 +13,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LtrText from "@/components/LtrText";
 
 const colorTranslations: Record<string, string> = {
   blue: "آبی",
@@ -115,7 +116,7 @@ const CartPage = () => {
                   </div>
                   <div className="flex flex-col justify-between">
                     <p className="font-medium text-sm">
-                      {item.name} {item.shortDescription}
+                      <LtrText text={item.name} /> {item.shortDescription}
                     </p>
                     <div className="flex items-center gap-2 text-sm text-zinc-500">
                       <span>

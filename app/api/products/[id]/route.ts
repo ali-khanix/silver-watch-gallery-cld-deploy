@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { toLatinDigits } from "@/lib/bidi";
 import { notifyBackInStock } from "@/lib/sms";
 
 export async function GET(
@@ -51,7 +52,7 @@ export async function PUT(
     const product = await prisma.product.update({
       where: { id },
       data: {
-        name,
+        name: toLatinDigits(name),
         slug,
         shortDescription,
         description,

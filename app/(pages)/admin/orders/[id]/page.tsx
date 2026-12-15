@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import Image from "next/image";
 import AdminOrderActions from "@/components/AdminOrderActions";
+import LtrText from "@/components/LtrText";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -66,7 +67,9 @@ export default async function AdminOrderDetailPage({ params }: Props) {
               )}
             </div>
             <div className="flex-1">
-              <p className="font-medium text-sm">{item.name}</p>
+              <p className="font-medium text-sm">
+                <LtrText text={item.name} />
+              </p>
               <p className="text-xs text-zinc-500">
                 رنگ: {item.color} &middot; {item.quantity} عدد &middot;{" "}
                 {item.price.toLocaleString()} تومان

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
+import LtrText from "@/components/LtrText";
+import { toLatinDigits } from "@/lib/bidi";
 
 export type Crumb = {
   label: string;
@@ -26,7 +28,7 @@ const Breadcrumbs = ({ items, className = "", structuredData = true }: Props) =>
     itemListElement: trail.map((crumb, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: crumb.label,
+      name: toLatinDigits(crumb.label),
       // the last item may omit "item", Google reads it as the current page
       ...(crumb.href ? { item: `${SITE_URL}${crumb.href}` } : {}),
     })),
@@ -55,14 +57,14 @@ const Breadcrumbs = ({ items, className = "", structuredData = true }: Props) =>
                     isLast ? "font-medium text-zinc-800" : ""
                   }`}
                 >
-                  {crumb.label}
+                  <LtrText text={crumb.label} />
                 </span>
               ) : (
                 <Link
                   href={crumb.href}
                   className="hover:text-zinc-900 hover:underline"
                 >
-                  {crumb.label}
+                  <LtrText text={crumb.label} />
                 </Link>
               )}
               {!isLast && (

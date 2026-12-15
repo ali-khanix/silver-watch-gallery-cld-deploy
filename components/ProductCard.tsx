@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import NotifyMeButton from "./NotifyMeButton";
 import { toast } from "react-toastify";
+import LtrText from "./LtrText";
 
 const ProductCard = ({ product }: { product: ProductType }) => {
   const [productTypes, setProductTypes] = useState({
@@ -64,9 +65,9 @@ const ProductCard = ({ product }: { product: ProductType }) => {
 
       <div className="flex flex-col py-2 gap-2 sm:w-full justify-center sm:block">
         <div className="flex flex-col items-start justify-center gap-1">
-          <h3 className="font-medium text-zinc-700 line-clamp-1">
-            {product.name}
-          </h3>
+          <h1 className="font-medium text-zinc-700 line-clamp-1">
+            <LtrText text={product.name} />
+          </h1>
           <p className=" font-medium text-zinc-700 line-clamp-1">
             {product.shortDescription}
           </p>

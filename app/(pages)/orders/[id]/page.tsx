@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import Image from "next/image";
 import PayButton from "@/components/PayButton";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LtrText from "@/components/LtrText";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -82,7 +83,9 @@ export default async function OrderDetailPage({ params }: Props) {
               )}
             </div>
             <div className="flex-1">
-              <p className="font-medium text-sm">{item.name}</p>
+              <p className="font-medium text-sm">
+                <LtrText text={item.name} />
+              </p>
               <p className="text-xs text-zinc-500">
                 {item.quantity} عدد &middot; {item.price.toLocaleString()} تومان
               </p>

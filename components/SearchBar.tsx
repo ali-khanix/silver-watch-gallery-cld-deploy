@@ -4,6 +4,7 @@ import { SearchIcon, Loader2, Pencil } from "lucide-react";
 import { Input } from "./ui/input";
 import Image from "next/image";
 import Link from "next/link";
+import LtrText from "@/components/LtrText";
 import { useEffect, useRef, useState } from "react";
 
 type SearchResult = {
@@ -123,7 +124,7 @@ const SearchBar = ({
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-sm font-medium text-zinc-900 line-clamp-1">
-                      {product.name}
+                      <LtrText text={product.name} />
                     </span>
                     <span className="text-xs text-zinc-500 flex items-center gap-2">
                       {product.price.toLocaleString()} تومان

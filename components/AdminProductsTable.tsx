@@ -5,6 +5,7 @@ import Link from "next/link";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import LtrText from "@/components/LtrText";
 
 type Product = {
   id: string;
@@ -57,7 +58,9 @@ const AdminProductsTable = ({ products }: { products: Product[] }) => {
           className="flex items-center justify-between border rounded-md p-3"
         >
           <div>
-            <p className="font-medium">{product.name}</p>
+            <p className="font-medium">
+              <LtrText text={product.name} />
+            </p>
             <p className="text-sm text-zinc-500">
               {product.category.name} — {product.price.toLocaleString()} تومان
             </p>

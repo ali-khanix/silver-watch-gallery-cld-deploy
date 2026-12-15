@@ -1,5 +1,6 @@
 import { ProductType } from "@/lib/schema";
 import { stripLinks } from "@/lib/rich-text";
+import { toLatinDigits } from "@/lib/bidi";
 
 const SITE_URL = "https://silverwatchgallery.com";
 
@@ -30,7 +31,7 @@ export function buildProductJsonLd(product: ProductType, url: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
+    name: toLatinDigits(product.name),
     url,
     image: allImages,
     description: stripLinks(

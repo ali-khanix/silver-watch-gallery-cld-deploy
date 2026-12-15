@@ -9,6 +9,7 @@ import { ProductType } from "@/lib/schema";
 import { ShoppingCart, Pencil } from "lucide-react";
 import NotifyMeButton from "./NotifyMeButton";
 import RichDescription from "./RichDescription";
+import LtrText from "./LtrText";
 
 const ProductDetail = ({
   product,
@@ -114,7 +115,7 @@ const ProductDetail = ({
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 mb-2 leading-tight">
-            {product.name}
+            <LtrText text={product.name} />
           </h1>
 
           {product.shortDescription && (

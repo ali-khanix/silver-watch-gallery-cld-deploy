@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { toLatinDigits } from "@/lib/bidi";
 
 export async function GET() {
   const products = await prisma.product.findMany({
@@ -36,7 +37,7 @@ export async function POST(req: Request) {
   try {
     const product = await prisma.product.create({
       data: {
-        name,
+        name: toLatinDigits(name),
         slug,
         shortDescription,
         description,

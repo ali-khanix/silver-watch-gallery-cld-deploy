@@ -3,7 +3,7 @@ import { stripLinks } from "@/lib/rich-text";
 // Cleans text and cuts it to at most `max` characters (the "…" counts toward the limit)
 export function toMetaDescription(
   text: string | null | undefined,
-  max = 165
+  max = 155,
 ): string {
   if (!text) return "";
 

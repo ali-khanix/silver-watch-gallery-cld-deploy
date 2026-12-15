@@ -4,6 +4,7 @@ import useCartStore from "@/stores/cartStore";
 import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import LtrText from "@/components/LtrText";
 
 type ShoppingCartIconProps = {
   size?: number;
@@ -54,7 +55,7 @@ const ShoppingCartIcon = ({ size = 28, className }: ShoppingCartIconProps) => {
                     </div>
                     <div className="flex flex-col min-w-0 flex-1">
                       <span className="text-sm font-medium line-clamp-1">
-                        {item.name}
+                        <LtrText text={item.name} />
                       </span>
                       <span className="text-xs text-zinc-500">
                         {item.quantity} عدد &middot;{" "}

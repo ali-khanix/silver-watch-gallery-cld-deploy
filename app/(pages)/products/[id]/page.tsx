@@ -8,6 +8,7 @@ import { normalizeImages } from "@/lib/normalize-images";
 import { buildProductJsonLd } from "@/lib/structured-data";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { toMetaDescription } from "@/lib/seo";
+import { withLtrMarks } from "@/lib/bidi";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -43,13 +44,13 @@ export async function generateMetadata({ params }: Props) {
     "https://silverwatchgallery.com/images/hero-1.webp";
 
   const url = `https://silverwatchgallery.com/products/${slug}`;
-  const pageTitle = row.name; // the layout template adds the site name
-  const socialTitle = `${row.name} | گالری ساعت سیلور`; // Open Graph and Twitter ignore the template
+  const pageTitle = withLtrMarks(row.name); // the layout template adds the site name
+  const socialTitle = withLtrMarks(`${row.name} | گالری ساعت سیلور`); // Open Graph and Twitter ignore the template
 
   return {
     title: pageTitle,
     description,
-    alternates: { canonical: `/products/${slug}` }, // ← the canonical
+    alternates: { canonical: `/products/${slug}` },
 
     openGraph: {
       type: "website",
