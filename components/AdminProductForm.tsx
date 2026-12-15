@@ -11,6 +11,11 @@ import AdminDescriptionField from "@/components/AdminDescriptionField";
 import PriceInput from "@/components/PriceInput";
 import { toLatinDigits } from "@/lib/bidi";
 import {
+  TYPED_FEATURES,
+  splitFeatures,
+  buildFeatures,
+} from "@/lib/product-features";
+import {
   productFormSchema,
   ProductFormInput,
   ProductFormValues,
@@ -51,9 +56,9 @@ const AdminProductForm = ({
   const [variantImages, setVariantImages] = useState<string[][]>(
     existingProduct
       ? existingProduct.colors.map(
-          (color) => existingProduct.images[color] || []
+          (color) => existingProduct.images[color] || [],
         )
-      : [[]]
+      : [[]],
   );
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
 
@@ -71,10 +76,9 @@ const AdminProductForm = ({
       ? {
           name: existingProduct.name,
           slug: existingProduct.slug,
-          shortDescription: existingProduct.shortDescription ?? "",
           description: existingProduct.description ?? "",
           price: existingProduct.price,
-          features: existingProduct?.features?.join("\n") ?? "",
+          ...splitFeatures(existingProduct.features, existingProduct.gender),
           offer: existingProduct.offer ?? undefined,
           gender: (existingProduct.gender ?? undefined) as any,
           categoryId: existingProduct.categoryId,
@@ -102,7 +106,7 @@ const AdminProductForm = ({
 
   const handleFilesSelected = async (
     index: number,
-    fileList: FileList | null
+    fileList: FileList | null,
   ) => {
     if (!fileList || fileList.length === 0) return;
 
@@ -143,7 +147,7 @@ const AdminProductForm = ({
     setVariantImages((prev) => {
       const next = [...prev];
       next[variantIndex] = next[variantIndex].filter(
-        (_, i) => i !== imageIndex
+        (_, i) => i !== imageIndex,
       );
       return next;
     });
@@ -151,23 +155,18 @@ const AdminProductForm = ({
 
   const onSubmit = async (values: ProductFormValues) => {
     const emptyVariantIndex = values.variants.findIndex(
-      (_, i) => !variantImages[i] || variantImages[i].length === 0
+      (_, i) => !variantImages[i] || variantImages[i].length === 0,
     );
     if (emptyVariantIndex !== -1) {
       toast.error(
-        `برای رنگ شماره ${emptyVariantIndex + 1} حداقل یک تصویر آپلود کنید`
+        `برای رنگ شماره ${emptyVariantIndex + 1} حداقل یک تصویر آپلود کنید`,
       );
       return;
     }
 
     const images: Record<string, string[]> = {};
     const colors: string[] = [];
-    const featuresArray = values.features
-      ? values.features
-          .split("\n")
-          .map((f) => f.trim())
-          .filter(Boolean)
-      : [];
+    const featuresArray = buildFeatures(values);
 
     values.variants.forEach((v, i) => {
       images[v.color] = variantImages[i];
@@ -177,7 +176,6 @@ const AdminProductForm = ({
     const payload = {
       name: toLatinDigits(values.name),
       slug: values.slug,
-      shortDescription: values.shortDescription,
       description: values.description,
       features: featuresArray,
       price: values.price,
@@ -230,7 +228,8 @@ const AdminProductForm = ({
           <p className="text-red-500 text-sm">{errors.name.message}</p>
         )}
         <p className="text-xs text-zinc-500">
-          ارقام فارسی هنگام ذخیره به انگلیسی تبدیل می‌شوند (مثلا ۸۸۳۷-۱ می‌شود 8837-1)
+          ارقام فارسی هنگام ذخیره به انگلیسی تبدیل می‌شوند (مثلا ۸۸۳۷-۱ می‌شود
+          8837-1)
         </p>
       </div>
 
@@ -245,14 +244,30 @@ const AdminProductForm = ({
         )}
       </div>
 
-      <input
-        placeholder="توضیح کوتاه"
-        className="border rounded-md p-2 w-full"
-        {...register("shortDescription")}
-      />
+      <div className="flex flex-col gap-2 rounded-md border bg-zinc-50 p-3">
+        <p className="text-sm font-medium">ویژگی‌های اصلی (بالای صفحه محصول)</p>
+        <p className="text-xs text-zinc-500">
+          «جنسیت» از گزینه جنسیت پایین فرم ساخته می‌شود و نیازی به نوشتن نیست.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {TYPED_FEATURES.map(({ field, label, hint }) => (
+            <label
+              key={field}
+              className="flex flex-col gap-1 text-xs text-zinc-500"
+            >
+              {label}
+              <input
+                placeholder={hint}
+                className="border rounded-md p-2 w-full bg-white text-sm text-zinc-900"
+                {...register(field)}
+              />
+            </label>
+          ))}
+        </div>
+      </div>
 
       <textarea
-        placeholder="ویژگی‌های اصلی (هر خط یک ویژگی، مثلا: اسلازنجر اورجینال انگلیس)"
+        placeholder="ویژگی‌های دیگر (هر خط یک ویژگی، مثلا: سری: Premier)"
         className="border rounded-md p-2 w-full"
         rows={4}
         {...register("features")}

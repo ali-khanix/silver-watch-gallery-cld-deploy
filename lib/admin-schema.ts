@@ -23,6 +23,11 @@ export const productFormSchema = z.object({
   shortDescription: z.string().optional(),
   description: z.string().optional(),
   features: z.string().optional(),
+  featureCountry: z.string().optional(),
+  featureWarranty: z.string().optional(),
+  featureMotorType: z.string().optional(),
+  featureStrapType: z.string().optional(),
+  featureCaseSize: z.string().optional(),
   price: z.coerce.number().positive("قیمت باید مثبت باشد"),
   offer: z.coerce.number().optional(),
   gender: z.enum(["men", "women", "kids"]).optional(),
@@ -33,7 +38,7 @@ export const productFormSchema = z.object({
     .array(
       z.object({
         color: z.string().min(1, "کد رنگ الزامی است"),
-      })
+      }),
     )
     .min(1, "حداقل یک رنگ و تصویر اضافه کنید"),
 });

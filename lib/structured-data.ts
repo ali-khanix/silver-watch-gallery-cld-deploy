@@ -1,6 +1,7 @@
 import { ProductType } from "@/lib/schema";
 import { stripLinks } from "@/lib/rich-text";
 import { toLatinDigits } from "@/lib/bidi";
+import { parseFeature } from "@/lib/product-features";
 
 const SITE_URL = "https://silverwatchgallery.com";
 
@@ -35,7 +36,7 @@ export function buildProductJsonLd(product: ProductType, url: string) {
     url,
     image: allImages,
     description: stripLinks(
-      product.description || product.shortDescription || product.name
+      product.description || product.shortDescription || product.name,
     ),
     sku: product.slug,
     ...(product.brand && {
@@ -49,11 +50,14 @@ export function buildProductJsonLd(product: ProductType, url: string) {
     }),
     ...(product.features &&
       product.features.length > 0 && {
-        additionalProperty: product.features.map((feature) => ({
-          "@type": "PropertyValue",
-          name: "ویژگی",
-          value: feature,
-        })),
+        additionalProperty: product.features.map((feature) => {
+          const { label, value } = parseFeature(feature);
+          return {
+            "@type": "PropertyValue",
+            name: label ?? "ویژگی",
+            value,
+          };
+        }),
       }),
     offers: {
       "@type": "Offer",

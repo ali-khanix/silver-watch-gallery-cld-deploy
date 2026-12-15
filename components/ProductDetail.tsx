@@ -10,6 +10,7 @@ import { ShoppingCart, Pencil } from "lucide-react";
 import NotifyMeButton from "./NotifyMeButton";
 import RichDescription from "./RichDescription";
 import LtrText from "./LtrText";
+import { getKeyFeatures } from "@/lib/product-features";
 
 const ProductDetail = ({
   product,
@@ -49,7 +50,7 @@ const ProductDetail = ({
     };
   };
 
-  const topFeatures = product.features?.slice(0, 3) || [];
+  const keyFeatures = getKeyFeatures(product);
 
   return (
     <>
@@ -100,9 +101,20 @@ const ProductDetail = ({
         {/* DETAILS */}
         <div className="flex flex-col justify-center">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-xs tracking-wide text-zinc-500">
-              {product.category.name}
-            </p>
+            <div className="flex items-center gap-2 text-xs text-zinc-500">
+              {product.brand && (
+                <>
+                  <Link
+                    href={`/brands/${product.brand.slug}`}
+                    className="font-bold text-zinc-800 hover:underline"
+                  >
+                    {product.brand.name}
+                  </Link>
+                  <span aria-hidden="true">·</span>
+                </>
+              )}
+              <span>{product.category.name}</span>
+            </div>
             {isAdmin && (
               <Link
                 href={`/admin/products/${product.id}`}
@@ -117,10 +129,6 @@ const ProductDetail = ({
           <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 mb-2 leading-tight">
             <LtrText text={product.name} />
           </h1>
-
-          {product.shortDescription && (
-            <p className="text-zinc-500 mb-6">{product.shortDescription}</p>
-          )}
 
           <div className="flex items-baseline gap-3 mb-8">
             <span className="text-2xl sm:text-3xl font-bold text-zinc-900">
@@ -162,21 +170,24 @@ const ProductDetail = ({
             ))}
           </div>
 
-          {/* TOP 3 FEATURES */}
-          {topFeatures.length > 0 && (
-            <div className="flex flex-wrap gap-3 mb-6 bg-zinc-100 rounded-2xl p-4">
-              {topFeatures.map((feature, i) => {
-                const { label, value } = parseFeature(feature);
-                return (
-                  <div
-                    key={i}
-                    className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs shadow-sm"
-                  >
-                    {label && <span className="text-zinc-500">{label}:</span>}
-                    <span className="text-zinc-800 font-medium">{value}</span>
-                  </div>
-                );
-              })}
+          {/* KEY FEATURES: gender, country, warranty, motor type, strap type, case size */}
+          {keyFeatures.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6 bg-zinc-100 rounded-2xl p-3">
+              {keyFeatures.map((feature, i) => (
+                <div
+                  key={i}
+                  className="rounded-xl bg-white px-3 py-2 shadow-sm"
+                >
+                  {feature.label && (
+                    <p className="text-xs text-zinc-500 mb-0.5">
+                      {feature.label}
+                    </p>
+                  )}
+                  <p className="text-sm font-medium text-zinc-800">
+                    {feature.value}
+                  </p>
+                </div>
+              ))}
             </div>
           )}
 

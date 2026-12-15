@@ -68,9 +68,6 @@ const ProductCard = ({ product }: { product: ProductType }) => {
           <h1 className="font-medium text-zinc-700 line-clamp-1">
             <LtrText text={product.name} />
           </h1>
-          <p className=" font-medium text-zinc-700 line-clamp-1">
-            {product.shortDescription}
-          </p>
         </div>
 
         <div className="flex items-center justify-start gap-1 mt-1">

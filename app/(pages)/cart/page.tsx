@@ -116,7 +116,7 @@ const CartPage = () => {
                   </div>
                   <div className="flex flex-col justify-between">
                     <p className="font-medium text-sm">
-                      <LtrText text={item.name} /> {item.shortDescription}
+                      <LtrText text={item.name} />
                     </p>
                     <div className="flex items-center gap-2 text-sm text-zinc-500">
                       <span>
