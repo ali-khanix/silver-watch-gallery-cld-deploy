@@ -51,7 +51,7 @@ export default function RootLayout({ children }) {
       <html lang="fa" dir="rtl" suppressHydrationWarning>
         <body className={`${iranYekan.className} antialiased bg-zinc-100`}>
           <Navbar />
-          <div className="mx-auto p-4 pt-0.5 px-0 sm:max-w-xl  md:max-w-2xl lg:max-w-3xl xl:max-w-6xl">
+          <div className="mx-auto p-4 pt-0.5 px-0 sm:max-w-xl  md:max-w-2xl lg:max-w-[calc(768px+25vw)] lg:px-6 xl:max-w-[calc(960px+25vw)] xl:px-8">
             <Suspense>{children}</Suspense>
           </div>
           <Footer />

@@ -9,6 +9,7 @@ import { ProductType } from "@/lib/schema";
 import { ShoppingCart, Pencil } from "lucide-react";
 import NotifyMeButton from "./NotifyMeButton";
 import RichDescription from "./RichDescription";
+import ExpandableContent from "./ExpandableContent";
 import LtrText from "./LtrText";
 import { getKeyFeatures } from "@/lib/product-features";
 
@@ -54,9 +55,9 @@ const ProductDetail = ({
 
   return (
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mx-3 sm:mx-0">
-        {/* GALLERY */}
-        <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-[4fr_5fr_3fr] gap-8 lg:gap-10 mx-3 sm:mx-0 pb-24 lg:pb-0">
+        {/* GALLERY (right side in RTL) */}
+        <div className="flex flex-col gap-4 lg:col-start-1 lg:self-start">
           <div className="relative aspect-square rounded-3xl overflow-hidden bg-zinc-50">
             <Image
               src={images[activeImage] || ""}
@@ -99,7 +100,7 @@ const ProductDetail = ({
         </div>
 
         {/* DETAILS */}
-        <div className="flex flex-col justify-center">
+        <div className="flex flex-col lg:col-start-2 lg:row-start-1">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 text-xs text-zinc-500">
               {product.brand && (
@@ -130,16 +131,7 @@ const ProductDetail = ({
             <LtrText text={product.name} />
           </h1>
 
-          <div className="flex items-baseline gap-3 mb-8">
-            <span className="text-2xl sm:text-3xl font-bold text-zinc-900">
-              {product.price.toLocaleString("fa-IR")} تومان
-            </span>
-            {product.offer && (
-              <span className="text-base line-through text-zinc-400">
-                {product.offer.toLocaleString("fa-IR")} تومان
-              </span>
-            )}
-          </div>
+          <div className="mb-6" />
 
           {product.description && (
             <>
@@ -148,10 +140,12 @@ const ProductDetail = ({
                 <h2 className="text-sm font-medium text-zinc-900 mb-2">
                   توضیحات محصول
                 </h2>
-                <RichDescription
-                  text={product.description}
-                  className="text-zinc-600 leading-8 text-sm"
-                />
+                <ExpandableContent>
+                  <RichDescription
+                    text={product.description}
+                    className="text-zinc-600 leading-8 text-sm"
+                  />
+                </ExpandableContent>
               </div>
             </>
           )}
@@ -190,11 +184,28 @@ const ProductDetail = ({
               ))}
             </div>
           )}
+        </div>
+
+        {/* BUY BOX: left side on desktop (RTL), fixed bottom bar on mobile */}
+        <div
+          className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-zinc-200 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] flex items-center justify-between gap-4
+                     lg:z-auto lg:col-start-3 lg:row-start-1 lg:sticky lg:top-24 lg:self-start lg:flex-col lg:items-stretch lg:justify-start lg:gap-5 lg:border lg:rounded-3xl lg:p-5 lg:shadow-none"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-baseline gap-x-3">
+            {product.offer && (
+              <span className="text-xs lg:text-base line-through text-zinc-400 order-first lg:order-last">
+                {product.offer.toLocaleString("fa-IR")} تومان
+              </span>
+            )}
+            <span className="text-lg lg:text-3xl font-bold text-zinc-900">
+              {product.price.toLocaleString("fa-IR")} تومان
+            </span>
+          </div>
 
           {product.inStock ? (
             <button
               onClick={handleAdd}
-              className="bg-zinc-950 text-white rounded-full p-3 flex items-center justify-center gap-2 w-full sm:w-fit sm:px-8 cursor-pointer"
+              className="bg-zinc-950 text-white rounded-full p-3 px-6 flex items-center justify-center gap-2 cursor-pointer flex-1 lg:flex-none lg:w-full"
             >
               <span>افزودن به سبد</span>
               <ShoppingCart />
@@ -203,7 +214,7 @@ const ProductDetail = ({
             <NotifyMeButton
               productId={product.id}
               initialSubscribed={initialSubscribed}
-              className="w-full sm:w-fit sm:px-8"
+              className="flex-1 lg:flex-none lg:w-full px-4"
             />
           )}
         </div>

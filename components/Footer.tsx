@@ -46,7 +46,7 @@ const Footer = async () => {
 
   return (
     <footer className=" bg-zinc-950">
-      <div className="p-8 flex justify-between items-center sm:px-0 sm:max-w-xl md:max-w-2xl lg:max-w-3xl xl:max-w-6xl mx-auto text-white">
+      <div className="p-8 flex justify-between items-center sm:px-0 sm:max-w-xl md:max-w-2xl lg:max-w-[calc(768px+25vw)] lg:px-6 xl:max-w-[calc(960px+25vw)] xl:px-8 mx-auto text-white">
         <div className="flex flex-col gap-8 sm:gap-4 sm:flex-row w-full justify-between">
           <div
             data-nosnippet
