@@ -49,6 +49,11 @@ const findFeature = (features: string[], label: string): string | null => {
   return null;
 };
 
+// Warranty text for the buy box (e.g. "18 ماه"), or null when the product has none
+export function getWarranty(product: { features: string[] }): string | null {
+  return findFeature(product.features ?? [], "گارانتی");
+}
+
 export type KeyFeature = { label: string | null; value: string };
 
 // The list shown at the top of the product page

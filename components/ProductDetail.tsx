@@ -6,12 +6,19 @@ import Link from "next/link";
 import { toast } from "react-toastify";
 import useCartStore from "@/stores/cartStore";
 import { ProductType } from "@/lib/schema";
-import { ShoppingCart, Pencil } from "lucide-react";
+import {
+  ShoppingCart,
+  Pencil,
+  PackageCheck,
+  PackageX,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
 import NotifyMeButton from "./NotifyMeButton";
 import RichDescription from "./RichDescription";
 import ExpandableContent from "./ExpandableContent";
 import LtrText from "./LtrText";
-import { getKeyFeatures } from "@/lib/product-features";
+import { getKeyFeatures, getWarranty } from "@/lib/product-features";
 
 const ProductDetail = ({
   product,
@@ -52,10 +59,11 @@ const ProductDetail = ({
   };
 
   const keyFeatures = getKeyFeatures(product);
+  const warranty = getWarranty(product);
 
   return (
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-[4fr_5fr_3fr] gap-8 lg:gap-10 mx-3 sm:mx-0 pb-24 lg:pb-0">
+      <div className="grid grid-cols-1 lg:grid-cols-[4fr_5fr_3fr] gap-8 lg:gap-10 mx-3 sm:mx-0 pb-32 lg:pb-0">
         {/* GALLERY (right side in RTL) */}
         <div className="flex flex-col gap-4 lg:col-start-1 lg:self-start">
           <div className="relative aspect-square rounded-3xl overflow-hidden bg-zinc-50">
@@ -188,35 +196,101 @@ const ProductDetail = ({
 
         {/* BUY BOX: left side on desktop (RTL), fixed bottom bar on mobile */}
         <div
-          className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-zinc-200 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] flex items-center justify-between gap-4
-                     lg:z-auto lg:col-start-3 lg:row-start-1 lg:sticky lg:top-24 lg:self-start lg:flex-col lg:items-stretch lg:justify-start lg:gap-5 lg:border lg:rounded-3xl lg:p-5 lg:shadow-none"
+          className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-zinc-200 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] flex flex-col gap-2.5
+                     lg:z-auto lg:col-start-3 lg:row-start-1 lg:sticky lg:top-24 lg:self-start lg:gap-5 lg:border lg:rounded-3xl lg:p-5 lg:shadow-none"
         >
-          <div className="flex flex-col lg:flex-row lg:items-baseline gap-x-3">
-            {product.offer && (
-              <span className="text-xs lg:text-base line-through text-zinc-400 order-first lg:order-last">
-                {product.offer.toLocaleString("fa-IR")} تومان
-              </span>
+          {/* MOBILE: one tiny info line */}
+          <ul className="lg:hidden flex items-center gap-4 text-[11px] text-zinc-500 overflow-x-auto whitespace-nowrap">
+            <li
+              className={`flex items-center gap-1 font-medium ${
+                product.inStock ? "text-emerald-600" : "text-zinc-500"
+              }`}
+            >
+              {product.inStock ? (
+                <PackageCheck size={14} />
+              ) : (
+                <PackageX size={14} />
+              )}
+              {product.inStock ? "موجود در انبار" : "ناموجود"}
+            </li>
+            {warranty && (
+              <li className="flex items-center gap-1">
+                <ShieldCheck size={14} />
+                گارانتی {warranty}
+              </li>
             )}
-            <span className="text-lg lg:text-3xl font-bold text-zinc-900">
-              {product.price.toLocaleString("fa-IR")} تومان
-            </span>
+            <li className="flex items-center gap-1">
+              <Truck size={14} />
+              تحویل سریع
+            </li>
+          </ul>
+
+          {/* PRICE + BUTTON */}
+          <div className="flex items-center justify-between gap-4 lg:contents">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-col min-w-0">
+                {product.offer && (
+                  <span className="text-xs lg:text-sm line-through text-zinc-400 whitespace-nowrap order-first lg:order-last">
+                    {product.offer.toLocaleString("fa-IR")} تومان
+                  </span>
+                )}
+                <span className="font-bold text-zinc-900 whitespace-nowrap text-lg lg:text-2xl">
+                  {product.price.toLocaleString("fa-IR")}
+                  <span className="text-xs lg:text-sm font-medium text-zinc-500 mr-1">
+                    تومان
+                  </span>
+                </span>
+              </div>
+
+              {/* DESKTOP: stock pill beside the price */}
+              <span
+                className={`hidden lg:flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
+                  product.inStock
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-zinc-100 text-zinc-500"
+                }`}
+              >
+                {product.inStock ? (
+                  <PackageCheck size={14} />
+                ) : (
+                  <PackageX size={14} />
+                )}
+                {product.inStock ? "موجود در انبار" : "ناموجود"}
+              </span>
+            </div>
+
+            {product.inStock ? (
+              <button
+                onClick={handleAdd}
+                className="bg-zinc-950 text-white rounded-full p-3 px-6 flex items-center justify-center gap-2 cursor-pointer flex-1 lg:flex-none lg:w-full"
+              >
+                <span>افزودن به سبد</span>
+                <ShoppingCart />
+              </button>
+            ) : (
+              <NotifyMeButton
+                productId={product.id}
+                initialSubscribed={initialSubscribed}
+                className="flex-1 lg:flex-none lg:w-full px-4"
+              />
+            )}
           </div>
 
-          {product.inStock ? (
-            <button
-              onClick={handleAdd}
-              className="bg-zinc-950 text-white rounded-full p-3 px-6 flex items-center justify-center gap-2 cursor-pointer flex-1 lg:flex-none lg:w-full"
-            >
-              <span>افزودن به سبد</span>
-              <ShoppingCart />
-            </button>
-          ) : (
-            <NotifyMeButton
-              productId={product.id}
-              initialSubscribed={initialSubscribed}
-              className="flex-1 lg:flex-none lg:w-full px-4"
-            />
-          )}
+          {/* DESKTOP: warranty + shipping */}
+          <ul className="hidden lg:flex flex-col gap-3 border-t border-zinc-100 pt-4 text-sm text-zinc-700">
+            {warranty && (
+              <li className="flex items-center gap-2.5">
+                <ShieldCheck size={20} className="text-zinc-500 shrink-0" />
+                <span>
+                  گارانتی <span className="font-medium">{warranty}</span>
+                </span>
+              </li>
+            )}
+            <li className="flex items-center gap-2.5">
+              <Truck size={20} className="text-zinc-500 shrink-0" />
+              <span>تحویل سریع</span>
+            </li>
+          </ul>
         </div>
       </div>
 
