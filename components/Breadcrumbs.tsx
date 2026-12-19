@@ -19,7 +19,11 @@ type Props = {
 
 const SITE_URL = "https://silverwatchgallery.com";
 
-const Breadcrumbs = ({ items, className = "", structuredData = true }: Props) => {
+const Breadcrumbs = ({
+  items,
+  className = "",
+  structuredData = true,
+}: Props) => {
   const trail: Crumb[] = [{ label: "خانه", href: "/" }, ...items];
 
   const jsonLd = {
@@ -44,16 +48,19 @@ const Breadcrumbs = ({ items, className = "", structuredData = true }: Props) =>
           }}
         />
       )}
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs sm:text-sm text-zinc-500">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs sm:text-sm text-zinc-600">
         {trail.map((crumb, index) => {
           const isLast = index === trail.length - 1;
 
           return (
-            <li key={`${crumb.label}-${index}`} className="flex items-center gap-1.5">
+            <li
+              key={`${crumb.label}-${index}`}
+              className="flex items-center gap-1.5"
+            >
               {isLast || !crumb.href ? (
                 <span
                   aria-current={isLast ? "page" : undefined}
-                  className={`truncate max-w-[14rem] sm:max-w-sm ${
+                  className={`truncate max-w-56 sm:max-w-sm ${
                     isLast ? "font-medium text-zinc-800" : ""
                   }`}
                 >

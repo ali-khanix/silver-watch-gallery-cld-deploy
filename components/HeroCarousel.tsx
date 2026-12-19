@@ -73,12 +73,14 @@ const HeroCarousel = ({ slides }: { slides: Slide[] }) => {
       {slides.length > 1 && (
         <>
           <button
+            aria-label="دکمه به راست"
             onClick={() => goTo(index - 1)}
             className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full p-2 transition-colors z-10"
           >
             <ChevronRight size={20} />
           </button>
           <button
+            aria-label="دکمه به سمت چپ"
             onClick={() => goTo(index + 1)}
             className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full p-2 transition-colors z-10"
           >
@@ -88,6 +90,7 @@ const HeroCarousel = ({ slides }: { slides: Slide[] }) => {
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
             {slides.map((_, i) => (
               <button
+                aria-label="دکمه انتخاب بنرها"
                 key={i}
                 onClick={() => goTo(i)}
                 className={`w-2 h-2 rounded-full transition-colors ${

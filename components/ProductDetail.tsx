@@ -311,7 +311,7 @@ const ProductDetail = ({
                   >
                     {label ? (
                       <>
-                        <span className="text-sm text-zinc-400 w-28 shrink-0">
+                        <span className="text-sm text-zinc-500 w-28 shrink-0">
                           {label}
                         </span>
                         <span className="text-sm font-medium text-zinc-900">

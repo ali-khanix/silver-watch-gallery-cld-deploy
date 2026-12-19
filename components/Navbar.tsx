@@ -23,7 +23,10 @@ const Navbar = async () => {
     <nav className=" bg-zinc-950 text-white sticky top-0 right-0 z-50 w-full">
       <div className="px-4 sm:px-0 py-4 flex justify-between items-center sm:max-w-lg md:max-w-2xl lg:max-w-[calc(768px+25vw)] lg:px-6 xl:max-w-[calc(960px+25vw)] xl:px-8 mx-auto sm:gap-24 flex-row-reverse sm:flex-row">
         {/* LOGO */}
-        <Link href={"/"} className="sm:mx-auto sm:w-3/12 sm:translate-y-3">
+        <Link
+          href={"/"}
+          className="sm:mx-auto sm:w-3/12 sm:translate-y-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 rounded-sm"
+        >
           <Image
             src={`/logo.png`}
             width={100}

@@ -66,12 +66,12 @@ const MobileNav = ({
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger>
-        <MenuIcon size={32} />
+      <SheetTrigger aria-label="باز کردنِ منو">
+        <MenuIcon aria-hidden="true" size={32} />
       </SheetTrigger>
       <SheetContent className={"bg-zinc-200 px-4"}>
-        <SheetHeader className={"hidden"}>
-          <SheetTitle>منو</SheetTitle>
+        <SheetHeader className={"sr-only"}>
+          <SheetTitle>منوی اصلی سایت</SheetTitle>
         </SheetHeader>
 
         <ul className="flex flex-col gap-4 mt-4 flex-1 min-h-0 overflow-y-auto pb-8">
