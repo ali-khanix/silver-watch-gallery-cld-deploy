@@ -105,15 +105,18 @@ const AdminCategoriesList = ({ categories }: { categories: Category[] }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="نام دسته بندی"
+                  aria-label="نام دسته بندی"
                   className="border rounded-md p-2 w-full"
                 />
                 <input
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="اسلاگ"
+                  aria-label="اسلاگ دسته بندی"
                   className="border rounded-md p-2 w-full"
                 />
                 <select
+                  aria-label="گروه دسته بندی"
                   value={group}
                   onChange={(e) => setGroup(e.target.value)}
                   className="border rounded-md p-2 w-full"

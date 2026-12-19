@@ -15,7 +15,7 @@ const AdminBroadcastForm = () => {
     const confirmed = window.confirm(
       sendAt
         ? "ارسال زمانبندی شده برای همه کاربران ثبت شود؟"
-        : "این پیامک همین الان برای همه کاربران ثبت‌نام شده ارسال می‌شود. مطمئنید؟"
+        : "این پیامک همین الان برای همه کاربران ثبت‌نام شده ارسال می‌شود. مطمئنید؟",
     );
     if (!confirmed) return;
 
@@ -39,7 +39,7 @@ const AdminBroadcastForm = () => {
     toast.success(
       data.scheduled
         ? `ارسال به ${data.sentTo} کاربر زمانبندی شد`
-        : `پیامک برای ${data.sentTo} کاربر ارسال شد`
+        : `پیامک برای ${data.sentTo} کاربر ارسال شد`,
     );
     setMessageText("");
     setSendAt("");
@@ -51,13 +51,17 @@ const AdminBroadcastForm = () => {
         value={messageText}
         onChange={(e) => setMessageText(e.target.value)}
         placeholder="متن پیامک تبلیغاتی..."
+        aria-label="متن پیامک تبلیغاتی"
         rows={4}
         className="border rounded-lg p-3 text-sm resize-none"
       />
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className="text-sm text-zinc-500">زمانبندی (اختیاری):</label>
+        <label htmlFor="broadcast-send-at" className="text-sm text-zinc-500">
+          زمانبندی (اختیاری):
+        </label>
         <input
+          id="broadcast-send-at"
           type="datetime-local"
           value={sendAt}
           onChange={(e) => setSendAt(e.target.value)}

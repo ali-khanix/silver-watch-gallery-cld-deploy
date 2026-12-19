@@ -138,9 +138,14 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
                       <button
                         type="button"
                         onClick={() => setLogoUrl(null)}
+                        aria-label="حذف لوگوی برند"
                         className="absolute top-0.5 left-0.5 bg-black/60 rounded-full p-0.5"
                       >
-                        <X size={12} className="text-white" />
+                        <X
+                          size={12}
+                          className="text-white"
+                          aria-hidden="true"
+                        />
                       </button>
                     </div>
                   ) : (
@@ -173,6 +178,7 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="نام برند"
+                  aria-label="نام برند"
                   className="border rounded-md p-2 w-full"
                 />
                 <input
@@ -180,12 +186,14 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
                   value={nameEn}
                   onChange={(e) => setNameEn(e.target.value)}
                   placeholder="نام انگلیسی (مثلا: Lucien Rochat)"
+                  aria-label="نام انگلیسی برند"
                   className="border rounded-md p-2 w-full"
                 />
                 <input
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="اسلاگ"
+                  aria-label="اسلاگ برند"
                   className="border rounded-md p-2 w-full"
                 />
 
@@ -226,7 +234,8 @@ const AdminBrandsList = ({ brands }: { brands: Brand[] }) => {
                   </div>
                 )}
                 <span>
-                  {b.name}{b.nameEn ? ` / ${b.nameEn}` : ""} ({b.slug})
+                  {b.name}
+                  {b.nameEn ? ` / ${b.nameEn}` : ""} ({b.slug})
                 </span>
               </div>
               <div className="flex items-center gap-3">

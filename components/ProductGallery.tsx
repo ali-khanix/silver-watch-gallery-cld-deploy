@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import useCartStore from "@/stores/cartStore";
 import { ProductType } from "@/lib/schema";
 import { ShoppingCart } from "lucide-react";
+import { colorName } from "@/lib/color-name";
 
 const ProductGallery = ({ product }: { product: ProductType }) => {
   const [color, setColor] = useState(product.colors[0]);
@@ -44,16 +45,13 @@ const ProductGallery = ({ product }: { product: ProductType }) => {
             <button
               key={img + index}
               onClick={() => setActiveImage(index)}
+              aria-label={`نمایش تصویر ${index + 1} از ${images.length}`}
+              aria-pressed={activeImage === index}
               className={`relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 ${
                 activeImage === index ? "border-zinc-950" : "border-transparent"
               }`}
             >
-              <Image
-                src={img}
-                alt={`${product.name} ${index + 1}`}
-                fill
-                className="object-cover"
-              />
+              <Image src={img} alt="" fill className="object-cover" />
             </button>
           ))}
         </div>
@@ -64,7 +62,10 @@ const ProductGallery = ({ product }: { product: ProductType }) => {
         {product.colors.map((c) => (
           <button
             key={c}
+            type="button"
             onClick={() => handleColorChange(c)}
+            aria-label={`رنگ ${colorName(c)}`}
+            aria-pressed={color === c}
             className={`w-6 h-6 rounded-full border-2 ${
               color === c ? "border-zinc-950" : "border-transparent"
             }`}
@@ -78,7 +79,7 @@ const ProductGallery = ({ product }: { product: ProductType }) => {
         className="bg-zinc-950 text-white rounded-full p-3 flex items-center justify-center gap-2 w-full sm:w-fit sm:px-8"
       >
         <span>افزودن به سبد</span>
-        <ShoppingCart />
+        <ShoppingCart aria-hidden="true" />
       </button>
     </div>
   );

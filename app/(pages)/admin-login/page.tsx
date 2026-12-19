@@ -43,6 +43,7 @@ export default function AdminLoginPage() {
           <input
             type={showPassword ? "text" : "password"}
             placeholder="رمز عبور"
+            aria-label="رمز عبور"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="border rounded-md p-2 pl-10 w-full"
@@ -51,9 +52,15 @@ export default function AdminLoginPage() {
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "پنهان کردن رمز عبور" : "نمایش رمز عبور"}
+            aria-pressed={showPassword}
             className="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-700"
           >
-            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            {showPassword ? (
+              <EyeOff size={18} aria-hidden="true" />
+            ) : (
+              <Eye size={18} aria-hidden="true" />
+            )}
           </button>
         </div>
         {error && <p className="text-red-500 text-sm text-center">{error}</p>}

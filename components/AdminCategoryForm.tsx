@@ -39,6 +39,7 @@ const AdminCategoryForm = () => {
       <div>
         <input
           placeholder="نام دسته بندی (مثلا: ساعت مچی مردانه)"
+          aria-label="نام دسته بندی"
           className="border rounded-md p-2 w-full"
           {...register("name")}
         />
@@ -48,6 +49,7 @@ const AdminCategoryForm = () => {
       </div>
 
       <select
+        aria-label="گروه دسته بندی"
         className="border rounded-md p-2 w-full"
         {...register("group")}
         defaultValue=""
@@ -62,6 +64,7 @@ const AdminCategoryForm = () => {
       <div>
         <input
           placeholder="اسلاگ (مثلا: mens-watch)"
+          aria-label="اسلاگ دسته بندی"
           className="border rounded-md p-2 w-full"
           {...register("slug")}
         />

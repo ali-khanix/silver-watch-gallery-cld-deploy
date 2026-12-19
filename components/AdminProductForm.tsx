@@ -221,6 +221,7 @@ const AdminProductForm = ({
       <div>
         <input
           placeholder="نام محصول"
+          aria-label="نام محصول"
           className="border rounded-md p-2 w-full"
           {...register("name")}
         />
@@ -236,6 +237,7 @@ const AdminProductForm = ({
       <div>
         <input
           placeholder="اسلاگ (مثلا: rolex-classic-1)"
+          aria-label="اسلاگ محصول"
           className="border rounded-md p-2 w-full"
           {...register("slug")}
         />
@@ -268,6 +270,7 @@ const AdminProductForm = ({
 
       <textarea
         placeholder="ویژگی‌های دیگر (هر خط یک ویژگی، مثلا: سری: Premier)"
+        aria-label="ویژگی‌های دیگر"
         className="border rounded-md p-2 w-full"
         rows={4}
         {...register("features")}
@@ -318,6 +321,7 @@ const AdminProductForm = ({
       </div>
 
       <select
+        aria-label="جنسیت"
         className="border rounded-md p-2 w-full"
         {...register("gender")}
         defaultValue={existingProduct?.gender ?? ""}
@@ -330,6 +334,7 @@ const AdminProductForm = ({
 
       <div>
         <select
+          aria-label="دسته بندی"
           className="border rounded-md p-2 w-full"
           {...register("categoryId")}
           defaultValue={existingProduct?.categoryId ?? ""}
@@ -349,6 +354,7 @@ const AdminProductForm = ({
       </div>
 
       <select
+        aria-label="برند"
         className="border rounded-md p-2 w-full"
         {...register("brandId")}
         defaultValue={existingProduct?.brandId ?? ""}
@@ -380,6 +386,7 @@ const AdminProductForm = ({
             <div className="flex gap-2 items-center">
               <input
                 type="color"
+                aria-label={`رنگ نوع ${index + 1}`}
                 className="w-12 h-10 border rounded-md shrink-0"
                 {...register(`variants.${index}.color` as const)}
               />
@@ -426,9 +433,10 @@ const AdminProductForm = ({
                     <button
                       type="button"
                       onClick={() => handleRemoveImage(index, imgIndex)}
+                      aria-label={`حذف تصویر ${imgIndex + 1}`}
                       className="absolute top-0.5 left-0.5 bg-black/60 rounded-full p-0.5"
                     >
-                      <X size={12} className="text-white" />
+                      <X size={12} className="text-white" aria-hidden="true" />
                     </button>
                   </div>
                 ))}

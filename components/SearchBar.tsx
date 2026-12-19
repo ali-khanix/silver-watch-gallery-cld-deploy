@@ -44,7 +44,7 @@ const SearchBar = ({
     const timeout = setTimeout(async () => {
       try {
         const res = await fetch(
-          `/api/products/search?q=${encodeURIComponent(query)}`
+          `/api/products/search?q=${encodeURIComponent(query)}`,
         );
         const data = await res.json();
         setResults(data);
@@ -76,9 +76,13 @@ const SearchBar = ({
       className={`relative w-full ${display} sm:flex sm:flex-col`}
     >
       <div className="relative w-full">
-        <SearchIcon className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+        <SearchIcon
+          aria-hidden="true"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500"
+        />
         <Input
           placeholder={"جستجو..."}
+          aria-label="جستجوی محصولات"
           type={"search"}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -97,6 +101,7 @@ const SearchBar = ({
       {open && (
         <div
           dir="rtl"
+          data-focus-surface="light"
           className="absolute top-full mt-2 w-full bg-white rounded-2xl shadow-lg border border-zinc-200 overflow-hidden z-20"
         >
           {results.length === 0 ? (

@@ -65,6 +65,7 @@ const AdminBrandForm = () => {
       <div>
         <input
           placeholder="نام برند (مثلا: رولکس)"
+          aria-label="نام برند"
           className="border rounded-md p-2 w-full"
           {...register("name")}
         />
@@ -76,6 +77,7 @@ const AdminBrandForm = () => {
         <input
           dir="ltr"
           placeholder="نام انگلیسی (مثلا: Lucien Rochat) - برای گوگل"
+          aria-label="نام انگلیسی برند"
           className="border rounded-md p-2 w-full"
           {...register("nameEn")}
         />
@@ -83,6 +85,7 @@ const AdminBrandForm = () => {
       <div>
         <input
           placeholder="اسلاگ (مثلا: rolex)"
+          aria-label="اسلاگ برند"
           className="border rounded-md p-2 w-full"
           {...register("slug")}
         />
@@ -103,9 +106,10 @@ const AdminBrandForm = () => {
             <button
               type="button"
               onClick={() => setLogoUrl(null)}
+              aria-label="حذف لوگوی برند"
               className="absolute top-0.5 left-0.5 bg-black/60 rounded-full p-0.5"
             >
-              <X size={12} className="text-white" />
+              <X size={12} className="text-white" aria-hidden="true" />
             </button>
           </div>
         ) : (

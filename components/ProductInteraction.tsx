@@ -8,6 +8,7 @@ import { Plus } from "lucide-react";
 import { ShoppingCart } from "lucide-react";
 import { Minus } from "lucide-react";
 import { ProductType } from "@/lib/schema";
+import { colorName } from "@/lib/color-name";
 
 const ProductInteraction = ({
   product,
@@ -55,18 +56,21 @@ const ProductInteraction = ({
         <span className="text-gray-500">رنگ</span>
         <div className="flex items-center gap-2">
           {product.colors.map((color) => (
-            <div
+            <button
+              type="button"
               className={`cursor-pointer border rounded-full p-1px ${
                 selectedColor === color ? "border-zinc-500" : "border-white"
               }`}
               key={color}
               onClick={() => handleTypeChange("color", color)}
+              aria-label={`رنگ ${colorName(color)}`}
+              aria-pressed={selectedColor === color}
             >
-              <div
-                className={`w-6 h-6 rounded-full`}
+              <span
+                className={`block w-6 h-6 rounded-full`}
                 style={{ backgroundColor: color }}
               />
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -78,15 +82,23 @@ const ProductInteraction = ({
           <Button
             className="border border-gray-300 bg-transparent text-gray-700 hover:text-white"
             onClick={() => handleQuantityChange("decrement")}
+            aria-label="کاهش تعداد"
           >
-            <Minus className="w-4 h-4" />
+            <Minus className="w-4 h-4" aria-hidden="true" />
           </Button>
-          <span className="text-black">{quantity}</span>
+          <span
+            className="text-black"
+            aria-live="polite"
+            aria-label={`تعداد: ${quantity}`}
+          >
+            {quantity}
+          </span>
           <Button
             className="border border-gray-300 bg-transparent text-gray-700 hover:text-white"
             onClick={() => handleQuantityChange("increment")}
+            aria-label="افزایش تعداد"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4" aria-hidden="true" />
           </Button>
         </div>
       </div>

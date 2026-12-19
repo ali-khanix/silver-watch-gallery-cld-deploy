@@ -26,6 +26,7 @@ const ProductsSortDropdown = () => {
 
   return (
     <select
+      aria-label="مرتب سازی محصولات"
       className="border border-zinc-300 rounded-lg p-2 text-sm"
       defaultValue={searchParams.get("sort") ?? ""}
       onChange={(e) => handleChange(e.target.value)}

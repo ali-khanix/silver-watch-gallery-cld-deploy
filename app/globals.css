@@ -125,5 +125,59 @@
   .cartSteps {
     @apply shadow-lg p-8 rounded-lg flex flex-col gap-10;
   }
+}
 
+/*
+ * Keyboard focus indicator (WCAG 2.4.7 / 2.4.11).
+ * Unlayered on purpose so it wins over component utilities such as `outline-none`.
+ * The outline is drawn OUTSIDE the element (offset), so the colour is chosen for the
+ * surface around the control:
+ *   light surfaces -> blue-600, dark surfaces (navbar, footer, ...) -> blue-400.
+ * Mark any other dark container with `data-focus-surface="dark"` (or the `.focus-dark` class).
+ */
+:root {
+  --focus-ring-color: #2563eb; /* blue-600, 5.2:1 on white */
+}
+
+nav.site-nav,
+footer,
+[data-focus-surface="dark"],
+.focus-dark {
+  --focus-ring-color: #60a5fa; /* blue-400, 7.5:1 on zinc-950 */
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 3px;
+}
+
+/* Programmatically focused containers (dialogs, main) are not interactive controls */
+/* White popups rendered inside the dark navbar (menus, cart preview, search results) */
+[data-focus-surface="light"],
+[data-slot="navigation-menu-content"],
+[data-slot="navigation-menu-viewport"] {
+  --focus-ring-color: #2563eb;
+}
+
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* Text fields: keep the ring tight so it doesn't collide with borders */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-offset: 1px;
+}
+
+/* Controls placed over photos: add a contrasting halo so the ring never disappears */
+[data-focus-surface="image"]:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 5px #2563eb;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }

@@ -52,8 +52,13 @@ const Footer = async () => {
             data-nosnippet
             className="sm:max-w-[25%] flex flex-col gap-2 border-b sm:border-b-0 pb-2"
           >
-            <Link href={"/"}>
-              <Image src={"/logo.png"} width={100} height={105} alt="logo" />
+            <Link href={"/"} aria-label="صفحه اصلی گالری ساعت سیلور">
+              <Image
+                src={"/logo.png"}
+                width={100}
+                height={105}
+                alt="لوگو گالری ساعت سیلور"
+              />
             </Link>
             <h3>شعبه مرکزی</h3>
             <p className="text-zinc-400">
@@ -167,7 +172,7 @@ const Footer = async () => {
                 src="https://trustseal.enamad.ir/logo.aspx?id=4515368&Code=ZjrDbPipbHtMZFLHhU7m9MR6oCVu6Mbo"
                 width={140}
                 height={140}
-                alt="logo"
+                alt="نماد اعتماد الکترونیکی اینماد"
               />
             </Link>
           </div>

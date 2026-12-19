@@ -21,10 +21,14 @@ const ShoppingCartIcon = ({ size = 28, className }: ShoppingCartIconProps) => {
     <div className={`relative group ${className ?? ""}`}>
       <Link
         href="/cart"
-        className="hover:text-zinc-400 relative block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 rounded-sm"
+        aria-label={`سبد خرید، ${totalItems} کالا`}
+        className="hover:text-zinc-400 relative block rounded-sm"
       >
-        <ShoppingCart size={size} />
-        <span className="absolute -top-3 -right-3 bg-zinc-100 text-zinc-900 rounded-full w-6 h-6 translate-y-1 flex items-center justify-center text-xs font-semibold">
+        <ShoppingCart size={size} aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="absolute -top-3 -right-3 bg-zinc-100 text-zinc-900 rounded-full w-6 h-6 translate-y-1 flex items-center justify-center text-xs font-semibold"
+        >
           {totalItems}
         </span>
       </Link>
@@ -32,6 +36,7 @@ const ShoppingCartIcon = ({ size = 28, className }: ShoppingCartIconProps) => {
       {/* DROPDOWN */}
       <div
         dir="rtl"
+        data-focus-surface="light"
         className="hidden group-hover:block absolute left-0 top-full pt-3 w-80 z-30"
       >
         <div className="bg-white text-zinc-900 rounded-2xl shadow-lg border border-zinc-200 overflow-hidden">

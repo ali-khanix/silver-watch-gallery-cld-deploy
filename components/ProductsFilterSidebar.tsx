@@ -87,17 +87,19 @@ const ProductsFilterSidebar = () => {
           <input
             type="number"
             placeholder="از"
+            aria-label="حداقل قیمت"
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
-            className="border border-zinc-300 rounded-xl p-3 text-base w-full focus:outline-none focus:ring-2 focus:ring-zinc-950"
+            className="border border-zinc-300 rounded-xl p-3 text-base w-full"
           />
           <span className="text-zinc-400 text-sm shrink-0">تا</span>
           <input
             type="number"
             placeholder="۵۰۰,۰۰۰,۰۰۰"
+            aria-label="حداکثر قیمت"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="border border-zinc-300 rounded-xl p-3 text-base w-full focus:outline-none focus:ring-2 focus:ring-zinc-950"
+            className="border border-zinc-300 rounded-xl p-3 text-base w-full"
           />
         </div>
         <button

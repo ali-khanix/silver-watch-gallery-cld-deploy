@@ -102,9 +102,10 @@ const AdminBanners = ({ banners }: { banners: Banner[] }) => {
             </span>
             <button
               onClick={() => handleDelete(banner.id)}
+              aria-label={`حذف بنر ${banner.title}`}
               className="absolute top-1 left-1 bg-black/60 rounded-full p-1"
             >
-              <X size={14} className="text-white" />
+              <X size={14} className="text-white" aria-hidden="true" />
             </button>
           </div>
         ))}
@@ -114,17 +115,20 @@ const AdminBanners = ({ banners }: { banners: Banner[] }) => {
         <div className="flex flex-col gap-2">
           <input
             placeholder="عنوان بنر (مثلا: ساعت دیواری)"
+            aria-label="عنوان بنر"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             className="border rounded-md p-2 w-full text-sm"
           />
           <input
             placeholder="لینک (اختیاری، مثلا: /products?gender=men)"
+            aria-label="لینک بنر"
             value={link}
             onChange={(e) => setLink(e.target.value)}
             className="border rounded-md p-2 w-full text-sm"
           />
           <select
+            aria-label="اندازه بنر"
             value={size}
             onChange={(e) => setSize(e.target.value as "large" | "small")}
             className="border rounded-md p-2 w-full text-sm"
@@ -139,8 +143,7 @@ const AdminBanners = ({ banners }: { banners: Banner[] }) => {
               </>
             ) : (
               <>
-                <Upload size={16} /> افزودن بنر ({banners.length}/
-                {MAX_BANNERS})
+                <Upload size={16} /> افزودن بنر ({banners.length}/{MAX_BANNERS})
               </>
             )}
             <input

@@ -29,7 +29,11 @@ const ProfileButton = ({ user }: Props) => {
   return (
     <div className="relative" ref={ref}>
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`منوی کاربری ${user.name || user.phone}`}
         className="flex items-center gap-2 text-white text-sm"
       >
         {user.image ? (
@@ -37,13 +41,16 @@ const ProfileButton = ({ user }: Props) => {
             <Image src={user.image} alt="" fill className="object-cover" />
           </div>
         ) : (
-          <UserIcon size={20} />
+          <UserIcon size={20} aria-hidden="true" />
         )}
         <span>{user.name || user.phone}</span>
       </button>
 
       {open && (
-        <div className="absolute left-0 mt-2 w-48 bg-white text-zinc-800 rounded-lg shadow-lg border border-zinc-100 overflow-hidden z-50">
+        <div
+          data-focus-surface="light"
+          className="absolute left-0 mt-2 w-48 bg-white text-zinc-800 rounded-lg shadow-lg border border-zinc-100 overflow-hidden z-50"
+        >
           <button
             onClick={() => {
               setOpen(false);

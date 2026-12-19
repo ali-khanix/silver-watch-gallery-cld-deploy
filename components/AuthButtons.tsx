@@ -14,10 +14,7 @@ const AuthButtons = () => {
   return user ? (
     <ProfileButton user={user} />
   ) : (
-    <Link
-      href="/login"
-      className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 rounded-sm"
-    >
+    <Link href="/login" className="rounded-sm">
       <Button className="bg-transparent text-[12px] ">
         <User size={64} />
         ورود یا ثبت نام

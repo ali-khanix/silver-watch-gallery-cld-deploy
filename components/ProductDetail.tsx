@@ -19,6 +19,7 @@ import RichDescription from "./RichDescription";
 import ExpandableContent from "./ExpandableContent";
 import LtrText from "./LtrText";
 import { getKeyFeatures, getWarranty } from "@/lib/product-features";
+import { colorName } from "@/lib/color-name";
 
 const ProductDetail = ({
   product,
@@ -88,19 +89,17 @@ const ProductDetail = ({
               {images.map((img, index) => (
                 <button
                   key={img + index}
+                  type="button"
                   onClick={() => setActiveImage(index)}
+                  aria-label={`نمایش تصویر ${index + 1} از ${images.length}`}
+                  aria-pressed={activeImage === index}
                   className={`relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 ${
                     activeImage === index
                       ? "border-zinc-950"
                       : "border-transparent"
                   }`}
                 >
-                  <Image
-                    src={img}
-                    alt={`${product.name} ${index + 1}`}
-                    fill
-                    className="object-cover"
-                  />
+                  <Image src={img} alt="" fill className="object-cover" />
                 </button>
               ))}
             </div>
@@ -163,7 +162,10 @@ const ProductDetail = ({
             {product.colors.map((c) => (
               <button
                 key={c}
+                type="button"
                 onClick={() => handleColorChange(c)}
+                aria-label={`رنگ ${colorName(c)}`}
+                aria-pressed={color === c}
                 className={`w-6 h-6 rounded-full border-2 ${
                   color === c ? "border-zinc-950" : "border-transparent"
                 }`}

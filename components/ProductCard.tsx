@@ -8,6 +8,7 @@ import { useState } from "react";
 import NotifyMeButton from "./NotifyMeButton";
 import { toast } from "react-toastify";
 import LtrText from "./LtrText";
+import { colorName } from "@/lib/color-name";
 
 const ProductCard = ({ product }: { product: ProductType }) => {
   const [productTypes, setProductTypes] = useState({
@@ -58,7 +59,7 @@ const ProductCard = ({ product }: { product: ProductType }) => {
           width={16}
           height={16}
           src={"/icons/watch-logo.svg"}
-          alt={"برند عکس"}
+          alt=""
           className="absolute left-1 top-1"
         />
       </div>
@@ -72,16 +73,19 @@ const ProductCard = ({ product }: { product: ProductType }) => {
 
         <div className="flex items-center justify-start gap-1 mt-1">
           {product.colors.map((color) => (
-            <div
+            <button
+              type="button"
               key={color}
               className={`p-px rounded-full`}
               onClick={() => handleProductType({ type: "color", value: color })}
+              aria-label={`نمایش رنگ ${colorName(color)}`}
+              aria-pressed={productTypes.color === color}
             >
-              <div
-                className="w-3.5 h-3.5 rounded-full"
+              <span
+                className="block w-3.5 h-3.5 rounded-full"
                 style={{ backgroundColor: color }}
-              ></div>
-            </div>
+              ></span>
+            </button>
           ))}
         </div>
 

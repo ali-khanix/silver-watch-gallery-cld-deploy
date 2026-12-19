@@ -23,7 +23,7 @@ const AdminHeroSlides = ({ slides }: { slides: HeroSlide[] }) => {
   const handleUpload = async (file: File) => {
     if (slides.length >= MAX_SLIDES) {
       toast.error(
-        `حداکثر ${MAX_SLIDES} اسلاید مجاز است. ابتدا یکی را حذف کنید`
+        `حداکثر ${MAX_SLIDES} اسلاید مجاز است. ابتدا یکی را حذف کنید`,
       );
       return;
     }
@@ -86,9 +86,10 @@ const AdminHeroSlides = ({ slides }: { slides: HeroSlide[] }) => {
             <Image src={slide.imageUrl} alt="" fill className="object-cover" />
             <button
               onClick={() => handleDelete(slide.id)}
+              aria-label="حذف اسلاید"
               className="absolute top-1 left-1 bg-black/60 rounded-full p-1"
             >
-              <X size={14} className="text-white" />
+              <X size={14} className="text-white" aria-hidden="true" />
             </button>
           </div>
         ))}

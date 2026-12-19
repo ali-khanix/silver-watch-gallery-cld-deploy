@@ -9,6 +9,7 @@ type Props = {
   onChange: (value: number | "") => void;
   onBlur?: () => void;
   placeholder?: string;
+  ariaLabel?: string;
 };
 
 const format = (value: unknown): string => {
@@ -18,7 +19,14 @@ const format = (value: unknown): string => {
 };
 
 // Shows 24,200,000 while typing; the form still receives the plain number 24200000
-const PriceInput = ({ name, value, onChange, onBlur, placeholder }: Props) => {
+const PriceInput = ({
+  name,
+  value,
+  onChange,
+  onBlur,
+  placeholder,
+  ariaLabel,
+}: Props) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const caretDigits = useRef<number | null>(null);
 
@@ -47,6 +55,7 @@ const PriceInput = ({ name, value, onChange, onBlur, placeholder }: Props) => {
         inputMode="numeric"
         autoComplete="off"
         placeholder={placeholder}
+        aria-label={ariaLabel ?? placeholder}
         value={format(value)}
         onBlur={onBlur}
         onChange={(e) => {

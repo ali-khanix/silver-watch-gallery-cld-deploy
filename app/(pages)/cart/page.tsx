@@ -140,9 +140,10 @@ const CartPage = () => {
                 <Button
                   type="button"
                   onClick={() => removeFromCart(item)}
+                  aria-label={`حذف ${item.name} از سبد خرید`}
                   className="w-8 h-8 bg-red-100 rounded-full hover:bg-red-200 transition-all duration-300 text-red-400"
                 >
-                  <Trash2 size={16} />
+                  <Trash2 size={16} aria-hidden="true" />
                 </Button>
               </div>
             ))}
@@ -159,6 +160,7 @@ const CartPage = () => {
               <div>
                 <input
                   placeholder="نام و نام خانوادگی"
+                  aria-label="نام و نام خانوادگی"
                   className="border rounded-md p-2 w-full"
                   {...register("name")}
                 />
@@ -169,6 +171,7 @@ const CartPage = () => {
               <div>
                 <input
                   placeholder="ایمیل"
+                  aria-label="ایمیل"
                   className="border rounded-md p-2 w-full"
                   {...register("email")}
                 />
@@ -179,6 +182,7 @@ const CartPage = () => {
               <div>
                 <input
                   placeholder="شماره تماس"
+                  aria-label="شماره تماس"
                   className="border rounded-md p-2 w-full"
                   {...register("phone")}
                 />
@@ -189,6 +193,7 @@ const CartPage = () => {
               <div>
                 <input
                   placeholder="شهر"
+                  aria-label="شهر"
                   className="border rounded-md p-2 w-full"
                   {...register("city")}
                 />
@@ -199,6 +204,7 @@ const CartPage = () => {
               <div>
                 <input
                   placeholder="کد پستی"
+                  aria-label="کد پستی"
                   inputMode="numeric"
                   maxLength={10}
                   className="border rounded-md p-2 w-full"
@@ -213,6 +219,7 @@ const CartPage = () => {
               <div className="sm:col-span-2">
                 <input
                   placeholder="آدرس کامل"
+                  aria-label="آدرس کامل"
                   className="border rounded-md p-2 w-full"
                   {...register("address")}
                 />

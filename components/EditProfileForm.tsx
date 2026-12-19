@@ -79,7 +79,12 @@ const EditProfileForm = ({ initialName, initialImage }: Props) => {
       <div className="flex items-center gap-4">
         <div className="relative w-16 h-16 rounded-full overflow-hidden bg-zinc-200 shrink-0">
           {image ? (
-            <Image src={image} alt="عکس پروفایل" fill className="object-cover" />
+            <Image
+              src={image}
+              alt="عکس پروفایل"
+              fill
+              className="object-cover"
+            />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-zinc-400 text-xs">
               بدون عکس
@@ -109,6 +114,7 @@ const EditProfileForm = ({ initialName, initialImage }: Props) => {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="نام و نام خانوادگی"
+          aria-label="نام و نام خانوادگی"
           className="border rounded-lg px-3 py-2 flex-1 text-sm"
         />
         <Button onClick={handleSaveName} disabled={saving || !name.trim()}>

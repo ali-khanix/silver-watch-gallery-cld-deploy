@@ -61,6 +61,7 @@ const LoginPage = () => {
           <input
             type="tel"
             placeholder="09xxxxxxxxx"
+            aria-label="شماره موبایل"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className="border rounded-lg px-4 py-2 text-right"
@@ -79,6 +80,8 @@ const LoginPage = () => {
             type="text"
             inputMode="numeric"
             placeholder="کد ۶ رقمی"
+            aria-label="کد تایید ۶ رقمی"
+            autoComplete="one-time-code"
             value={code}
             onChange={(e) => setCode(e.target.value)}
             className="border rounded-lg px-4 py-2 text-center tracking-widest"

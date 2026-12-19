@@ -53,7 +53,7 @@ const AdminDescriptionField = ({ registration, getValue, setValue }: Props) => {
     if (/^www\./i.test(url)) url = `https://${url}`;
     if (/[\s)]/.test(url) || !normalizeLinkUrl(url)) {
       return setError(
-        "آدرس باید با / (لینک داخلی) یا https:// (لینک خارجی) شروع شود و فاصله یا پرانتز بسته نداشته باشد"
+        "آدرس باید با / (لینک داخلی) یا https:// (لینک خارجی) شروع شود و فاصله یا پرانتز بسته نداشته باشد",
       );
     }
 
@@ -102,6 +102,7 @@ const AdminDescriptionField = ({ registration, getValue, setValue }: Props) => {
             value={linkText}
             onChange={(e) => setLinkText(e.target.value)}
             placeholder="متن لینک (مثلا: ساعت‌های مردانه لوسین روشا)"
+            aria-label="متن لینک"
             className="border rounded-md p-2 w-full bg-white"
           />
           <input
@@ -116,6 +117,7 @@ const AdminDescriptionField = ({ registration, getValue, setValue }: Props) => {
               }
             }}
             placeholder="/products/slug  یا  https://example.com"
+            aria-label="آدرس لینک"
             className="border rounded-md p-2 w-full bg-white"
           />
           <datalist id="internal-link-suggestions">
@@ -145,6 +147,7 @@ const AdminDescriptionField = ({ registration, getValue, setValue }: Props) => {
 
       <textarea
         placeholder="توضیحات کامل"
+        aria-label="توضیحات کامل"
         className="border rounded-md p-2 w-full leading-7"
         rows={8}
         {...registerRest}
