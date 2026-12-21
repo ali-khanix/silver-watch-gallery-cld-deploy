@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: Props) {
       name: true,
       shortDescription: true,
       description: true,
+      metaTitle: true,
+      metaDescription: true,
       images: true,
     },
   });
@@ -34,6 +36,7 @@ export async function generateMetadata({ params }: Props) {
   }
 
   const description =
+    toMetaDescription(row.metaDescription) ||
     toMetaDescription(row.description) ||
     toMetaDescription(row.shortDescription) ||
     "مشاهده جزئیات این ساعت در گالری ساعت سیلور";
@@ -44,8 +47,15 @@ export async function generateMetadata({ params }: Props) {
     "https://silverwatchgallery.com/images/hero-1.webp";
 
   const url = `https://silverwatchgallery.com/products/${slug}`;
-  const pageTitle = withLtrMarks(row.name); // the layout template adds the site name
-  const socialTitle = withLtrMarks(`${row.name} | گالری ساعت سیلور`); // Open Graph and Twitter ignore the template
+  const customTitle = row.metaTitle?.trim();
+  // A title typed in the admin panel is used exactly as typed (no site name added).
+  // Without one, the product name is used and the layout template adds the site name.
+  const pageTitle = customTitle
+    ? { absolute: withLtrMarks(customTitle) }
+    : withLtrMarks(row.name);
+  const socialTitle = withLtrMarks(
+    customTitle || `${row.name} | گالری ساعت سیلور`,
+  ); // Open Graph and Twitter ignore the template
 
   return {
     title: pageTitle,

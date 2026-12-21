@@ -18,6 +18,8 @@ export type ProductType = {
   name: string;
   slug: string;
   description: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   shortDescription: string | null;
   price: number;
   offer: number | null;
@@ -64,7 +66,7 @@ export const paymentFormSchema = z.object({
     .string()
     .regex(
       /^(0[1-9]|1[0-2])\/\d{2}$/,
-      "تاریخ انقضاء باید به فرمت ماه/سال باشد (مثلاً 05/27)"
+      "تاریخ انقضاء باید به فرمت ماه/سال باشد (مثلاً 05/27)",
     ),
 
   cvv: z.string().regex(/^\d{3,4}$/, "CVV باید ۳ یا ۴ رقم باشد"),

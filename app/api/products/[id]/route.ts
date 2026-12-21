@@ -5,7 +5,7 @@ import { notifyBackInStock } from "@/lib/sms";
 
 export async function GET(
   req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   const product = await prisma.product.findUnique({ where: { id } });
@@ -17,7 +17,7 @@ export async function GET(
 
 export async function PUT(
   req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   const body = await req.json();
@@ -26,6 +26,8 @@ export async function PUT(
     slug,
     shortDescription,
     description,
+    metaTitle,
+    metaDescription,
     price,
     offer,
     gender,
@@ -40,7 +42,7 @@ export async function PUT(
   if (!name || !slug || !price || !categoryId) {
     return NextResponse.json(
       { error: "فیلدهای الزامی را پر کنید" },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -56,6 +58,8 @@ export async function PUT(
         slug,
         shortDescription,
         description,
+        metaTitle: metaTitle?.trim() || null,
+        metaDescription: metaDescription?.trim() || null,
         price: Number(price),
         offer: offer ? Number(offer) : null,
         gender: gender || null,
@@ -75,14 +79,14 @@ export async function PUT(
   } catch {
     return NextResponse.json(
       { error: "این اسلاگ قبلا استفاده شده یا محصول یافت نشد" },
-      { status: 409 }
+      { status: 409 },
     );
   }
 }
 
 export async function DELETE(
   req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   try {

@@ -15,6 +15,12 @@ export type CategoryFormInput = z.input<typeof categoryFormSchema>;
 export type CategoryFormValues = z.output<typeof categoryFormSchema>;
 
 export const productFormSchema = z.object({
+  // SEO: <title> and <meta name="description"> of the product page (separate from name / description)
+  metaTitle: z.string().max(120, "عنوان سئو حداکثر ۱۲۰ کاراکتر").optional(),
+  metaDescription: z
+    .string()
+    .max(320, "توضیحات متا حداکثر ۳۲۰ کاراکتر")
+    .optional(),
   name: z.string().min(1, "نام محصول الزامی است"),
   slug: z
     .string()

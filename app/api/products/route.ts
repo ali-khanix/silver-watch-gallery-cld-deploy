@@ -17,6 +17,8 @@ export async function POST(req: Request) {
     slug,
     shortDescription,
     description,
+    metaTitle,
+    metaDescription,
     price,
     offer,
     colors,
@@ -30,7 +32,7 @@ export async function POST(req: Request) {
   if (!name || !slug || !price || !categoryId) {
     return NextResponse.json(
       { error: "فیلدهای الزامی را پر کنید" },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -41,6 +43,8 @@ export async function POST(req: Request) {
         slug,
         shortDescription,
         description,
+        metaTitle: metaTitle?.trim() || null,
+        metaDescription: metaDescription?.trim() || null,
         price: Number(price),
         offer: offer ? Number(offer) : null,
         colors,
@@ -55,7 +59,7 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json(
       { error: "این اسلاگ قبلا استفاده شده" },
-      { status: 409 }
+      { status: 409 },
     );
   }
 }

@@ -32,23 +32,25 @@ model Category {
 }
 
 model Product {
-  id               String   @id @default(cuid())
-  name             String
-  slug             String   @unique
-  shortDescription String?
-  description      String?
-  price            Int
-  offer            Int?
-  gender           String?
-  colors           String[]
-  features         String[]
-  images           Json
-  inStock          Boolean  @default(true)
-  categoryId       String
-  category         Category @relation(fields: [categoryId], references: [id])
-  createdAt        DateTime @default(now())
-  brand            Brand?   @relation(fields: [brandId], references: [id])
-  brandId          String?
+  id                 String              @id @default(cuid())
+  name               String
+  slug               String              @unique
+  shortDescription   String?
+  description        String?
+  metaTitle          String?
+  metaDescription    String?
+  price              Int
+  offer              Int?
+  gender             String?
+  colors             String[]
+  features           String[]
+  images             Json
+  inStock            Boolean             @default(true)
+  categoryId         String
+  category           Category            @relation(fields: [categoryId], references: [id])
+  createdAt          DateTime            @default(now())
+  brand              Brand?              @relation(fields: [brandId], references: [id])
+  brandId            String?
   stockSubscriptions StockSubscription[]
 }
 
@@ -63,7 +65,6 @@ model StockSubscription {
 
   @@unique([productId, userId])
 }
-
 
 model HeroSlide {
   id        String   @id @default(cuid())
@@ -124,13 +125,13 @@ model OrderItem {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  phone     String    @unique
-  name      String?
-  image     String?
-  createdAt DateTime  @default(now())
-  sessions  Session[]
-  orders    Order[]
+  id                 String              @id @default(cuid())
+  phone              String              @unique
+  name               String?
+  image              String?
+  createdAt          DateTime            @default(now())
+  sessions           Session[]
+  orders             Order[]
   stockSubscriptions StockSubscription[]
 }
 

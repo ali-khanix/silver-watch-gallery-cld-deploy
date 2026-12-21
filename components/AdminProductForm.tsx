@@ -30,6 +30,8 @@ type ExistingProduct = {
   slug: string;
   shortDescription: string | null;
   description: string | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
   price: number;
   offer: number | null;
   gender: string | null;
@@ -67,6 +69,7 @@ const AdminProductForm = ({
     handleSubmit,
     control,
     reset,
+    watch,
     setValue,
     getValues,
     formState: { errors, isSubmitting },
@@ -76,6 +79,8 @@ const AdminProductForm = ({
       ? {
           name: existingProduct.name,
           slug: existingProduct.slug,
+          metaTitle: existingProduct.metaTitle ?? "",
+          metaDescription: existingProduct.metaDescription ?? "",
           description: existingProduct.description ?? "",
           price: existingProduct.price,
           ...splitFeatures(existingProduct.features, existingProduct.gender),
@@ -176,6 +181,8 @@ const AdminProductForm = ({
     const payload = {
       name: toLatinDigits(values.name),
       slug: values.slug,
+      metaTitle: values.metaTitle?.trim() || null,
+      metaDescription: values.metaDescription?.trim() || null,
       description: values.description,
       features: featuresArray,
       price: values.price,
@@ -216,8 +223,72 @@ const AdminProductForm = ({
     }
   };
 
+  const metaTitleLength = Array.from(watch("metaTitle") ?? "").length;
+  const metaDescriptionLength = Array.from(
+    watch("metaDescription") ?? "",
+  ).length;
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
+      {/* SEO — what Google shows; independent from the product name (H1) and description */}
+      <fieldset className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+        <legend className="px-2 text-sm font-bold">سئو (نمایش در گوگل)</legend>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="metaTitle" className="text-sm font-medium">
+            عنوان سئو (Title صفحه)
+          </label>
+          <input
+            id="metaTitle"
+            placeholder="مثلا: خرید ساعت مچی مردانه لوسین روشا مدل ..."
+            className="border rounded-md p-2 w-full bg-white"
+            aria-describedby="metaTitle-hint"
+            {...register("metaTitle")}
+          />
+          <p
+            id="metaTitle-hint"
+            className={`text-xs ${
+              metaTitleLength > 60 ? "text-amber-600" : "text-zinc-500"
+            }`}
+          >
+            {metaTitleLength} / 60 کاراکتر پیشنهادی. دقیقا همین متن به‌عنوان
+            Title صفحه نمایش داده می‌شود و نام سایت خودکار اضافه نمی‌شود. اگر
+            خالی بماند از نام محصول به همراه نام سایت استفاده می‌شود.
+          </p>
+          {errors.metaTitle && (
+            <p className="text-red-500 text-sm">{errors.metaTitle.message}</p>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="metaDescription" className="text-sm font-medium">
+            توضیحات سئو (Meta Description)
+          </label>
+          <textarea
+            id="metaDescription"
+            rows={3}
+            placeholder="خلاصه جذاب از محصول برای نتایج گوگل"
+            className="border rounded-md p-2 w-full bg-white leading-7"
+            aria-describedby="metaDescription-hint"
+            {...register("metaDescription")}
+          />
+          <p
+            id="metaDescription-hint"
+            className={`text-xs ${
+              metaDescriptionLength > 155 ? "text-amber-600" : "text-zinc-500"
+            }`}
+          >
+            {metaDescriptionLength} / 155 کاراکتر پیشنهادی. اگر خالی بماند از
+            توضیحات محصول استفاده می‌شود.
+          </p>
+          {errors.metaDescription && (
+            <p className="text-red-500 text-sm">
+              {errors.metaDescription.message}
+            </p>
+          )}
+        </div>
+      </fieldset>
+
       <div>
         <input
           placeholder="نام محصول"
