@@ -70,7 +70,7 @@ const ProductDetail = ({
           <div className="relative aspect-square rounded-3xl overflow-hidden bg-zinc-50">
             <Image
               src={images[activeImage] || ""}
-              alt={product.name}
+              alt={product.imageAlt || product.name}
               fill
               priority
               className={`object-cover ${

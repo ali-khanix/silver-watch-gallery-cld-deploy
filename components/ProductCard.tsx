@@ -50,7 +50,7 @@ const ProductCard = ({ product }: { product: ProductType }) => {
         <Link href={`/products/${product.slug}`} className="w-full ">
           <Image
             src={product.images?.[productTypes.color]?.[0] || ""}
-            alt={product.name}
+            alt={product.imageAlt || product.name}
             fill
             className="object-cover"
           />

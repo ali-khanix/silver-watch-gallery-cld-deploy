@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props) {
       description: true,
       metaTitle: true,
       metaDescription: true,
+      imageAlt: true,
       images: true,
     },
   });
@@ -74,7 +75,7 @@ export async function generateMetadata({ params }: Props) {
           url: firstImage,
           width: 1200,
           height: 630,
-          alt: row.name,
+          alt: row.imageAlt?.trim() || row.name,
         },
       ],
     },

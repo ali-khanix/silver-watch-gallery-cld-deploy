@@ -32,6 +32,7 @@ type ExistingProduct = {
   description: string | null;
   metaTitle: string | null;
   metaDescription: string | null;
+  imageAlt: string | null;
   price: number;
   offer: number | null;
   gender: string | null;
@@ -81,6 +82,7 @@ const AdminProductForm = ({
           slug: existingProduct.slug,
           metaTitle: existingProduct.metaTitle ?? "",
           metaDescription: existingProduct.metaDescription ?? "",
+          imageAlt: existingProduct.imageAlt ?? "",
           description: existingProduct.description ?? "",
           price: existingProduct.price,
           ...splitFeatures(existingProduct.features, existingProduct.gender),
@@ -183,6 +185,7 @@ const AdminProductForm = ({
       slug: values.slug,
       metaTitle: values.metaTitle?.trim() || null,
       metaDescription: values.metaDescription?.trim() || null,
+      imageAlt: values.imageAlt?.trim() || null,
       description: values.description,
       features: featuresArray,
       price: values.price,
@@ -224,6 +227,7 @@ const AdminProductForm = ({
   };
 
   const metaTitleLength = Array.from(watch("metaTitle") ?? "").length;
+  const imageAltLength = Array.from(watch("imageAlt") ?? "").length;
   const metaDescriptionLength = Array.from(
     watch("metaDescription") ?? "",
   ).length;
@@ -285,6 +289,32 @@ const AdminProductForm = ({
             <p className="text-red-500 text-sm">
               {errors.metaDescription.message}
             </p>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="imageAlt" className="text-sm font-medium">
+            متن جایگزین تصویر (Alt)
+          </label>
+          <input
+            id="imageAlt"
+            placeholder="مثلا: ساعت مچی مردانه لوسین روشا مدل R0423116004 با بند چرمی"
+            className="border rounded-md p-2 w-full bg-white"
+            aria-describedby="imageAlt-hint"
+            {...register("imageAlt")}
+          />
+          <p
+            id="imageAlt-hint"
+            className={`text-xs ${
+              imageAltLength > 125 ? "text-amber-600" : "text-zinc-500"
+            }`}
+          >
+            {imageAltLength} / 125 کاراکتر پیشنهادی. برای تصویر اصلی محصول در
+            صفحه محصول، لیست محصولات و شبکه‌های اجتماعی استفاده می‌شود. اگر خالی
+            بماند از نام محصول استفاده می‌شود.
+          </p>
+          {errors.imageAlt && (
+            <p className="text-red-500 text-sm">{errors.imageAlt.message}</p>
           )}
         </div>
       </fieldset>
