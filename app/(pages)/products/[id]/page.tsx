@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ProductType } from "@/lib/schema";
 import ProductDetail from "@/components/ProductDetail";
 import { normalizeImages } from "@/lib/normalize-images";
+import { imageAltFor } from "@/lib/image-alt";
 import { buildProductJsonLd } from "@/lib/structured-data";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { toMetaDescription } from "@/lib/seo";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
       description: true,
       metaTitle: true,
       metaDescription: true,
-      imageAlt: true,
+      imageAlts: true,
       images: true,
     },
   });
@@ -75,7 +76,13 @@ export async function generateMetadata({ params }: Props) {
           url: firstImage,
           width: 1200,
           height: 630,
-          alt: row.imageAlt?.trim() || row.name,
+          alt: imageAltFor(
+            {
+              name: row.name,
+              imageAlts: row.imageAlts as Record<string, string> | null,
+            },
+            firstImage,
+          ),
         },
       ],
     },

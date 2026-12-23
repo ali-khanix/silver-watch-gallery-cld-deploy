@@ -1,5 +1,6 @@
 "use client";
 import { ProductType } from "@/lib/schema";
+import { imageAltFor } from "@/lib/image-alt";
 import useCartStore from "@/stores/cartStore";
 import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
@@ -50,7 +51,10 @@ const ProductCard = ({ product }: { product: ProductType }) => {
         <Link href={`/products/${product.slug}`} className="w-full ">
           <Image
             src={product.images?.[productTypes.color]?.[0] || ""}
-            alt={product.imageAlt || product.name}
+            alt={imageAltFor(
+              product,
+              product.images?.[productTypes.color]?.[0],
+            )}
             fill
             className="object-cover"
           />

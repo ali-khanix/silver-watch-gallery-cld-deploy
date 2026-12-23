@@ -6,6 +6,7 @@ import Link from "next/link";
 import { toast } from "react-toastify";
 import useCartStore from "@/stores/cartStore";
 import { ProductType } from "@/lib/schema";
+import { imageAltFor } from "@/lib/image-alt";
 import {
   ShoppingCart,
   Pencil,
@@ -70,7 +71,7 @@ const ProductDetail = ({
           <div className="relative aspect-square rounded-3xl overflow-hidden bg-zinc-50">
             <Image
               src={images[activeImage] || ""}
-              alt={product.imageAlt || product.name}
+              alt={imageAltFor(product, images[activeImage])}
               fill
               priority
               className={`object-cover ${

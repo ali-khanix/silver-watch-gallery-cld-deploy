@@ -39,7 +39,7 @@ model Product {
   description        String?
   metaTitle          String?
   metaDescription    String?
-  imageAlt           String?
+  imageAlts          Json?
   price              Int
   offer              Int?
   gender             String?

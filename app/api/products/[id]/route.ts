@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@/lib/generated/prisma/client";
 import { NextResponse } from "next/server";
 import { toLatinDigits } from "@/lib/bidi";
 import { notifyBackInStock } from "@/lib/sms";
@@ -28,7 +29,7 @@ export async function PUT(
     description,
     metaTitle,
     metaDescription,
-    imageAlt,
+    imageAlts,
     price,
     offer,
     gender,
@@ -61,7 +62,10 @@ export async function PUT(
         description,
         metaTitle: metaTitle?.trim() || null,
         metaDescription: metaDescription?.trim() || null,
-        imageAlt: imageAlt?.trim() || null,
+        imageAlts:
+          imageAlts && Object.keys(imageAlts).length
+            ? imageAlts
+            : Prisma.DbNull,
         price: Number(price),
         offer: offer ? Number(offer) : null,
         gender: gender || null,

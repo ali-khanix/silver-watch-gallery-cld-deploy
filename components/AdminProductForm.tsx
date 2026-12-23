@@ -10,6 +10,7 @@ import { X, Loader2, Upload } from "lucide-react";
 import AdminDescriptionField from "@/components/AdminDescriptionField";
 import PriceInput from "@/components/PriceInput";
 import { toLatinDigits } from "@/lib/bidi";
+import { cleanImageAlts } from "@/lib/image-alt";
 import {
   TYPED_FEATURES,
   splitFeatures,
@@ -32,7 +33,7 @@ type ExistingProduct = {
   description: string | null;
   metaTitle: string | null;
   metaDescription: string | null;
-  imageAlt: string | null;
+  imageAlts: Record<string, string> | null;
   price: number;
   offer: number | null;
   gender: string | null;
@@ -63,6 +64,10 @@ const AdminProductForm = ({
         )
       : [[]],
   );
+  // alt text per image, keyed by image URL
+  const [imageAlts, setImageAlts] = useState<Record<string, string>>(
+    existingProduct?.imageAlts ?? {},
+  );
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
 
   const {
@@ -82,7 +87,6 @@ const AdminProductForm = ({
           slug: existingProduct.slug,
           metaTitle: existingProduct.metaTitle ?? "",
           metaDescription: existingProduct.metaDescription ?? "",
-          imageAlt: existingProduct.imageAlt ?? "",
           description: existingProduct.description ?? "",
           price: existingProduct.price,
           ...splitFeatures(existingProduct.features, existingProduct.gender),
@@ -151,6 +155,13 @@ const AdminProductForm = ({
   };
 
   const handleRemoveImage = (variantIndex: number, imageIndex: number) => {
+    const removedUrl = variantImages[variantIndex]?.[imageIndex];
+    if (removedUrl) {
+      setImageAlts((prev) => {
+        const { [removedUrl]: _removed, ...rest } = prev;
+        return rest;
+      });
+    }
     setVariantImages((prev) => {
       const next = [...prev];
       next[variantIndex] = next[variantIndex].filter(
@@ -185,7 +196,7 @@ const AdminProductForm = ({
       slug: values.slug,
       metaTitle: values.metaTitle?.trim() || null,
       metaDescription: values.metaDescription?.trim() || null,
-      imageAlt: values.imageAlt?.trim() || null,
+      imageAlts: cleanImageAlts(imageAlts, Object.values(images).flat()),
       description: values.description,
       features: featuresArray,
       price: values.price,
@@ -223,11 +234,11 @@ const AdminProductForm = ({
     } else {
       reset({ variants: [{ color: "#000000" }] });
       setVariantImages([[]]);
+      setImageAlts({});
     }
   };
 
   const metaTitleLength = Array.from(watch("metaTitle") ?? "").length;
-  const imageAltLength = Array.from(watch("imageAlt") ?? "").length;
   const metaDescriptionLength = Array.from(
     watch("metaDescription") ?? "",
   ).length;
@@ -289,32 +300,6 @@ const AdminProductForm = ({
             <p className="text-red-500 text-sm">
               {errors.metaDescription.message}
             </p>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label htmlFor="imageAlt" className="text-sm font-medium">
-            متن جایگزین تصویر (Alt)
-          </label>
-          <input
-            id="imageAlt"
-            placeholder="مثلا: ساعت مچی مردانه لوسین روشا مدل R0423116004 با بند چرمی"
-            className="border rounded-md p-2 w-full bg-white"
-            aria-describedby="imageAlt-hint"
-            {...register("imageAlt")}
-          />
-          <p
-            id="imageAlt-hint"
-            className={`text-xs ${
-              imageAltLength > 125 ? "text-amber-600" : "text-zinc-500"
-            }`}
-          >
-            {imageAltLength} / 125 کاراکتر پیشنهادی. برای تصویر اصلی محصول در
-            صفحه محصول، لیست محصولات و شبکه‌های اجتماعی استفاده می‌شود. اگر خالی
-            بماند از نام محصول استفاده می‌شود.
-          </p>
-          {errors.imageAlt && (
-            <p className="text-red-500 text-sm">{errors.imageAlt.message}</p>
           )}
         </div>
       </fieldset>
@@ -524,24 +509,46 @@ const AdminProductForm = ({
             </div>
 
             {variantImages[index]?.length > 0 && (
-              <div className="flex flex-wrap gap-2">
+              <ul className="flex flex-col gap-2">
                 {variantImages[index].map((url, imgIndex) => (
-                  <div
-                    key={url + imgIndex}
-                    className="relative w-16 h-16 rounded-md overflow-hidden border shrink-0"
-                  >
-                    <Image src={url} alt="" fill className="object-cover" />
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveImage(index, imgIndex)}
-                      aria-label={`حذف تصویر ${imgIndex + 1}`}
-                      className="absolute top-0.5 left-0.5 bg-black/60 rounded-full p-0.5"
-                    >
-                      <X size={12} className="text-white" aria-hidden="true" />
-                    </button>
-                  </div>
+                  <li key={url + imgIndex} className="flex items-center gap-2">
+                    <div className="relative w-16 h-16 rounded-md overflow-hidden border shrink-0">
+                      <Image src={url} alt="" fill className="object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveImage(index, imgIndex)}
+                        aria-label={`حذف تصویر ${imgIndex + 1}`}
+                        className="absolute top-0.5 left-0.5 bg-black/60 rounded-full p-0.5"
+                      >
+                        <X
+                          size={12}
+                          className="text-white"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                    <div className="flex flex-col gap-0.5 grow min-w-0">
+                      <input
+                        value={imageAlts[url] ?? ""}
+                        onChange={(e) =>
+                          setImageAlts((prev) => ({
+                            ...prev,
+                            [url]: e.target.value,
+                          }))
+                        }
+                        maxLength={125}
+                        placeholder="متن جایگزین (Alt) این تصویر"
+                        aria-label={`متن جایگزین تصویر ${imgIndex + 1} رنگ ${index + 1}`}
+                        className="border rounded-md p-2 w-full text-sm"
+                      />
+                      <span className="text-xs text-zinc-500">
+                        {Array.from(imageAlts[url] ?? "").length} / 125 — اگر
+                        خالی بماند نام محصول استفاده می‌شود
+                      </span>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </div>
         ))}
