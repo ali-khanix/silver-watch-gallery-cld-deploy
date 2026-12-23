@@ -59,7 +59,7 @@ export default function RootLayout({ children }) {
           <ToastContainer position="bottom-right" />
         </body>
 
-        <GoogleTagManager gtmId="GTM-TKD9M2GG" />
+        <GoogleTagManager gtmId="GTM-5ZGPGVPT" />
       </html>
     </AuthProvider>
   );
