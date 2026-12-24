@@ -19,6 +19,7 @@ import NotifyMeButton from "./NotifyMeButton";
 import RichDescription from "./RichDescription";
 import ExpandableContent from "./ExpandableContent";
 import LtrText from "./LtrText";
+import ProductTabs from "./ProdcutTabs";
 import {
   getGroupedSpecs,
   getKeyFeatures,
@@ -66,6 +67,9 @@ const ProductDetail = ({
 
   const keyFeatures = getKeyFeatures(product);
   const specGroups = getGroupedSpecs(product);
+  const faqs = (product.faqs ?? []).filter(
+    (f) => f.question?.trim() && f.answer?.trim(),
+  );
   const warranty = getWarranty(product);
 
   return (
@@ -302,45 +306,8 @@ const ProductDetail = ({
         </div>
       </div>
 
-      {/* SPECS TABLE, grouped like the admin form */}
-      {specGroups.length > 0 && (
-        <div className="mx-3 sm:mx-0 mt-12 lg:mt-16">
-          <div className="max-w-xl mx-auto border border-zinc-200 rounded-2xl p-4 sm:p-6">
-            <h2 className="text-lg font-bold text-zinc-900 mb-4">
-              مشخصات محصول
-            </h2>
-            <div className="flex flex-col gap-6">
-              {specGroups.map((group, gi) => (
-                <section key={group.title} aria-labelledby={`spec-group-${gi}`}>
-                  <h3
-                    id={`spec-group-${gi}`}
-                    className="text-sm font-bold text-zinc-900 mb-1"
-                  >
-                    {group.title}
-                  </h3>
-                  <dl className="flex flex-col">
-                    {group.rows.map((row, i) => (
-                      <div
-                        key={row.label + i}
-                        className="flex items-start gap-4 py-3 border-b border-zinc-100 last:border-none"
-                      >
-                        {row.label && (
-                          <dt className="text-sm text-zinc-500 w-36 shrink-0">
-                            {row.label}
-                          </dt>
-                        )}
-                        <dd className="text-sm font-medium text-zinc-900">
-                          {row.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* TABS: specs (grouped, first 5 rows) and FAQ */}
+      <ProductTabs specGroups={specGroups} faqs={faqs} />
     </>
   );
 };

@@ -73,3 +73,22 @@ export function buildProductJsonLd(product: ProductType, url: string) {
     },
   };
 }
+
+// FAQPage markup for the product's questions (only complete question + answer pairs)
+export function buildFaqJsonLd(
+  faqs: { question: string; answer: string }[] | null | undefined,
+) {
+  const items = (faqs ?? []).filter(
+    (f) => f.question?.trim() && f.answer?.trim(),
+  );
+  if (items.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.question.trim(),
+      acceptedAnswer: { "@type": "Answer", text: f.answer.trim() },
+    })),
+  };
+}

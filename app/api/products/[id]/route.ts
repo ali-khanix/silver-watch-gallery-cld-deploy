@@ -30,6 +30,7 @@ export async function PUT(
     metaTitle,
     metaDescription,
     imageAlts,
+    faqs,
     price,
     offer,
     gender,
@@ -66,6 +67,7 @@ export async function PUT(
           imageAlts && Object.keys(imageAlts).length
             ? imageAlts
             : Prisma.DbNull,
+        faqs: Array.isArray(faqs) && faqs.length ? faqs : Prisma.DbNull,
         price: Number(price),
         offer: offer ? Number(offer) : null,
         gender: gender || null,

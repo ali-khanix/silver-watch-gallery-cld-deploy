@@ -21,6 +21,7 @@ export async function POST(req: Request) {
     metaTitle,
     metaDescription,
     imageAlts,
+    faqs,
     price,
     offer,
     colors,
@@ -51,6 +52,7 @@ export async function POST(req: Request) {
           imageAlts && Object.keys(imageAlts).length
             ? imageAlts
             : Prisma.DbNull,
+        faqs: Array.isArray(faqs) && faqs.length ? faqs : Prisma.DbNull,
         price: Number(price),
         offer: offer ? Number(offer) : null,
         colors,

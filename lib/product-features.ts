@@ -42,6 +42,7 @@ export const SPEC_FEATURES = [
   { field: "specCaseColor", label: "رنگ قاب", hint: "مثلا: نقره‌ای" },
   { field: "specCaseFinish", label: "پرداخت بدنه", hint: "مثلا: براق" },
   { field: "specStrapColor", label: "رنگ بند", hint: "مثلا: قهوه‌ای" },
+  { field: "specClasp", label: "نوع قفل", hint: "مثلا: دو تیغه" },
   { field: "specStyle", label: "استایل", hint: "مثلا: کلاسیک" },
   {
     field: "specCalendar",
@@ -113,6 +114,7 @@ export const FEATURE_GROUPS: { title: string; items: FeatureGroupItem[] }[] = [
       "specCaseFinish",
       "featureStrapType",
       "specStrapColor",
+      "specClasp",
       "specStyle",
     ],
   },

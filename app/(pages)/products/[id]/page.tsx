@@ -6,7 +6,8 @@ import { ProductType } from "@/lib/schema";
 import ProductDetail from "@/components/ProductDetail";
 import { normalizeImages } from "@/lib/normalize-images";
 import { imageAltFor } from "@/lib/image-alt";
-import { buildProductJsonLd } from "@/lib/structured-data";
+import ProductsCarousel from "@/components/ProductsCarousel";
+import { buildFaqJsonLd, buildProductJsonLd } from "@/lib/structured-data";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { toMetaDescription } from "@/lib/seo";
 import { withLtrMarks } from "@/lib/bidi";
@@ -127,6 +128,23 @@ export default async function ProductPage({ params }: Props) {
 
   const productUrl = `https://silverwatchgallery.com/products/${product.slug}`;
   const jsonLd = buildProductJsonLd(product, productUrl);
+  const faqJsonLd = buildFaqJsonLd(product.faqs);
+
+  // Related products: same category, same brand first, newest next
+  const relatedRows = await prisma.product.findMany({
+    where: { categoryId: row.categoryId, id: { not: row.id } },
+    include: { category: true, brand: true },
+    orderBy: { createdAt: "desc" },
+    take: 30,
+  });
+  const related = (relatedRows as unknown as ProductType[])
+    .sort(
+      (a, b) =>
+        Number(b.brand?.id === row.brandId && !!row.brandId) -
+        Number(a.brand?.id === row.brandId && !!row.brandId),
+    )
+    .slice(0, 10)
+    .map((p) => ({ ...p, images: normalizeImages(p.images as any) }));
 
   return (
     <div dir="rtl" className="py-8 sm:py-14">
@@ -136,6 +154,12 @@ export default async function ProductPage({ params }: Props) {
           __html: JSON.stringify(jsonLd),
         }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       <Breadcrumbs
         className="mx-3 sm:mx-0 mb-6"
         items={[
@@ -152,6 +176,18 @@ export default async function ProductPage({ params }: Props) {
         isAdmin={isAdmin}
         initialSubscribed={!!subscription}
       />
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-products" className="mt-14 lg:mt-20">
+          <h2
+            id="related-products"
+            className="mx-3 sm:mx-0 mb-4 text-lg font-bold text-zinc-900"
+          >
+            محصولات مشابه
+          </h2>
+          <ProductsCarousel products={related} />
+        </section>
+      )}
     </div>
   );
 }

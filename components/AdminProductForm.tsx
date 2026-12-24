@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Image from "next/image";
-import { X, Loader2, Upload } from "lucide-react";
+import { X, Loader2, Upload, Plus, Trash2 } from "lucide-react";
 import AdminDescriptionField from "@/components/AdminDescriptionField";
 import PriceInput from "@/components/PriceInput";
 import { toLatinDigits } from "@/lib/bidi";
@@ -37,6 +37,7 @@ type ExistingProduct = {
   metaTitle: string | null;
   metaDescription: string | null;
   imageAlts: Record<string, string> | null;
+  faqs: { question: string; answer: string }[] | null;
   price: number;
   offer: number | null;
   gender: string | null;
@@ -99,14 +100,21 @@ const AdminProductForm = ({
           brandId: existingProduct.brandId ?? undefined,
           inStock: existingProduct.inStock,
           variants: existingProduct.colors.map((color) => ({ color })),
+          faqs: existingProduct.faqs ?? [],
         }
-      : { variants: [{ color: "#000000" }] },
+      : { variants: [{ color: "#000000" }], faqs: [] },
   });
 
   const { fields, append, remove } = useFieldArray({
     control,
     name: "variants",
   });
+
+  const {
+    fields: faqFields,
+    append: appendFaq,
+    remove: removeFaq,
+  } = useFieldArray({ control, name: "faqs" });
 
   const handleAppendVariant = () => {
     append({ color: "#000000" });
@@ -199,6 +207,9 @@ const AdminProductForm = ({
       slug: values.slug,
       metaTitle: values.metaTitle?.trim() || null,
       metaDescription: values.metaDescription?.trim() || null,
+      faqs: (values.faqs ?? [])
+        .map((q) => ({ question: q.question.trim(), answer: q.answer.trim() }))
+        .filter((q) => q.question && q.answer),
       imageAlts: cleanImageAlts(imageAlts, Object.values(images).flat()),
       description: values.description,
       features: featuresArray,
@@ -235,7 +246,7 @@ const AdminProductForm = ({
       router.push("/admin/products");
       router.refresh();
     } else {
-      reset({ variants: [{ color: "#000000" }] });
+      reset({ variants: [{ color: "#000000" }], faqs: [] });
       setVariantImages([[]]);
       setImageAlts({});
     }
@@ -448,6 +459,60 @@ const AdminProductForm = ({
           setValue("description", value, { shouldDirty: true })
         }
       />
+
+      {/* FAQ: shown in the "پرسش‌های متداول" tab of the product page */}
+      <fieldset className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 sm:p-4">
+        <legend className="px-2 text-sm font-bold">
+          پرسش‌های متداول محصول
+        </legend>
+        <p className="text-xs text-zinc-500">
+          فقط پرسش‌هایی که هم سوال و هم پاسخ دارند ذخیره می‌شوند. اگر هیچ پرسشی
+          نباشد، تب پرسش‌های متداول در صفحه محصول نمایش داده نمی‌شود.
+        </p>
+        {faqFields.map((field, i) => (
+          <div
+            key={field.id}
+            className="flex flex-col gap-2 rounded-md border bg-white p-3"
+          >
+            <div className="flex items-center justify-between text-xs text-zinc-500">
+              <label htmlFor={`faq-q-${i}`}>سوال {i + 1}</label>
+              <button
+                type="button"
+                onClick={() => removeFaq(i)}
+                aria-label={`حذف پرسش ${i + 1}`}
+                className="flex items-center gap-1 text-red-500"
+              >
+                <Trash2 size={14} aria-hidden="true" />
+                حذف
+              </button>
+            </div>
+            <input
+              id={`faq-q-${i}`}
+              placeholder="مثلا: آیا این ساعت ضد آب است؟"
+              className="border rounded-md p-2 w-full text-sm"
+              {...register(`faqs.${i}.question` as const)}
+            />
+            <label htmlFor={`faq-a-${i}`} className="text-xs text-zinc-500">
+              پاسخ {i + 1}
+            </label>
+            <textarea
+              id={`faq-a-${i}`}
+              rows={3}
+              placeholder="پاسخ"
+              className="border rounded-md p-2 w-full text-sm leading-7"
+              {...register(`faqs.${i}.answer` as const)}
+            />
+          </div>
+        ))}
+        <button
+          type="button"
+          onClick={() => appendFaq({ question: "", answer: "" })}
+          className="flex w-fit items-center gap-1 text-sm underline"
+        >
+          <Plus size={14} aria-hidden="true" />
+          افزودن پرسش
+        </button>
+      </fieldset>
 
       <div className="flex gap-3">
         <div className="flex-1">

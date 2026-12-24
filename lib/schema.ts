@@ -21,6 +21,7 @@ export type ProductType = {
   metaTitle?: string | null;
   metaDescription?: string | null;
   imageAlts?: Record<string, string> | null;
+  faqs?: { question: string; answer: string }[] | null;
   shortDescription: string | null;
   price: number;
   offer: number | null;

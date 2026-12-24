@@ -48,6 +48,7 @@ export const productFormSchema = z.object({
   specStrapColor: z.string().optional(),
   specDialDesign: z.string().optional(),
   specCaseShape: z.string().optional(),
+  specClasp: z.string().optional(),
   specCalendar: z.string().optional(),
   specStyle: z.string().optional(),
   specOtherFeatures: z.string().optional(),
@@ -59,6 +60,14 @@ export const productFormSchema = z.object({
   categoryId: z.string().min(1, "دسته بندی را انتخاب کنید"),
   brandId: z.string().optional(),
   inStock: z.boolean().optional(),
+  faqs: z
+    .array(
+      z.object({
+        question: z.string(),
+        answer: z.string(),
+      }),
+    )
+    .optional(),
   variants: z
     .array(
       z.object({
