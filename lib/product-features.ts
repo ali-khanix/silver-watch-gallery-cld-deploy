@@ -8,6 +8,7 @@ export const GENDER_LABELS: Record<string, string> = {
   men: "مردانه",
   women: "زنانه",
   kids: "بچگانه",
+  set: "ست",
 };
 
 // The five features typed in the admin form
@@ -20,6 +21,116 @@ export const TYPED_FEATURES = [
 ] as const;
 
 export type TypedFeatureField = (typeof TYPED_FEATURES)[number]["field"];
+
+// The other specs typed in the admin form. They appear in the "مشخصات محصول" table.
+export const SPEC_FEATURES = [
+  { field: "specBrandName", label: "نام برند", hint: "مثلا: لوسین روشا" },
+  { field: "specCollection", label: "کالکشن", hint: "مثلا: Premier" },
+  { field: "specReference", label: "کد رفرنس", hint: "مثلا: R0423116004" },
+  { field: "specAuthenticity", label: "اصالت برند", hint: "مثلا: سوئیس" },
+  { field: "specCaseThickness", label: "ضخامت قاب", hint: "مثلا: 10 میلی‌متر" },
+  { field: "specCaseShape", label: "شکل قاب", hint: "مثلا: گرد" },
+  { field: "specCaseMaterial", label: "جنس بدنه", hint: "مثلا: استیل 316" },
+  { field: "specGlass", label: "جنس شیشه", hint: "مثلا: کریستال ضد خش" },
+  {
+    field: "specWaterResistance",
+    label: "میزان مقاومت در برابر آب",
+    hint: "مثلا: 5 اتمسفر",
+  },
+  { field: "specDialColor", label: "رنگ صفحه", hint: "مثلا: مشکی" },
+  { field: "specDialDesign", label: "طرح صفحه", hint: "مثلا: ساده" },
+  { field: "specCaseColor", label: "رنگ قاب", hint: "مثلا: نقره‌ای" },
+  { field: "specCaseFinish", label: "پرداخت بدنه", hint: "مثلا: براق" },
+  { field: "specStrapColor", label: "رنگ بند", hint: "مثلا: قهوه‌ای" },
+  { field: "specStyle", label: "استایل", hint: "مثلا: کلاسیک" },
+  {
+    field: "specCalendar",
+    label: "تقویم و نوع آن",
+    hint: "مثلا: روز و تاریخ میلادی",
+  },
+  {
+    field: "specOtherFeatures",
+    label: "امکانات دیگر",
+    hint: "مثلا: کرونوگراف، نشانگر ذخیره شارژ",
+  },
+  {
+    field: "specWarrantor",
+    label: "گارانتی کننده در ایران",
+    hint: "مثلا: شرکت ...",
+  },
+  {
+    field: "specWarrantyItems",
+    label: "موارد گارانتی",
+    hint: "مثلا: کارکرد موتور و ضد آب بودن",
+  },
+] as const;
+
+export type SpecFeatureField = (typeof SPEC_FEATURES)[number]["field"];
+
+type AnyFeatureField = TypedFeatureField | SpecFeatureField;
+const ALL_TYPED_FEATURES: readonly {
+  field: AnyFeatureField;
+  label: string;
+}[] = [...TYPED_FEATURES, ...SPEC_FEATURES];
+
+const FIELD_INFO = Object.fromEntries(
+  ALL_TYPED_FEATURES.map((f) => [f.field, f]),
+) as Record<AnyFeatureField, { field: AnyFeatureField; label: string }>;
+
+// Admin form + product page: the five groups and their order.
+// "gender" is not a text input: it is the gender select (and the "جنسیت" line).
+export type FeatureGroupItem = AnyFeatureField | "gender";
+export const FEATURE_GROUPS: { title: string; items: FeatureGroupItem[] }[] = [
+  {
+    title: "مشخصات عمومی",
+    items: [
+      "specBrandName",
+      "specCollection",
+      "specReference",
+      "gender",
+      "specAuthenticity",
+      "featureCountry",
+    ],
+  },
+  {
+    title: "مشخصات فنی",
+    items: [
+      "featureMotorType",
+      "featureCaseSize",
+      "specCaseThickness",
+      "specCaseShape",
+      "specCaseMaterial",
+      "specGlass",
+      "specWaterResistance",
+    ],
+  },
+  {
+    title: "طراحی و ظاهر",
+    items: [
+      "specDialColor",
+      "specDialDesign",
+      "specCaseColor",
+      "specCaseFinish",
+      "featureStrapType",
+      "specStrapColor",
+      "specStyle",
+    ],
+  },
+  {
+    title: "امکانات و قابلیت‌ها",
+    items: ["specCalendar", "specOtherFeatures"],
+  },
+  {
+    title: "گارانتی و خدمات",
+    items: ["featureWarranty", "specWarrantor", "specWarrantyItems"],
+  },
+];
+
+// Fields that are also shown at the top of the product page
+export const TOP_OF_PAGE_FIELDS: FeatureGroupItem[] = [
+  "gender",
+  ...TYPED_FEATURES.map((t) => t.field),
+];
 
 // treats Arabic ي/ك as Persian ی/ک and ignores extra spaces
 const normalizeLabel = (label: string) =>
@@ -95,9 +206,9 @@ export function getKeyFeatures(product: {
 
 type FormFeatureFields = {
   features: string;
-} & Record<TypedFeatureField, string>;
+} & Record<AnyFeatureField, string>;
 
-// Admin form: stored lines -> the five typed inputs + the "other features" textarea
+// Admin form: stored lines -> the typed inputs (main + specs); unknown old lines stay in `features`
 export function splitFeatures(
   features: string[],
   gender: string | null | undefined,
@@ -109,13 +220,17 @@ export function splitFeatures(
     featureMotorType: "",
     featureStrapType: "",
     featureCaseSize: "",
+    ...(Object.fromEntries(SPEC_FEATURES.map((f) => [f.field, ""])) as Record<
+      SpecFeatureField,
+      string
+    >),
   };
   const extras: string[] = [];
 
   for (const line of features ?? []) {
     const { label, value } = parseFeature(line);
     const normalized = label ? normalizeLabel(label) : "";
-    const typed = TYPED_FEATURES.find(
+    const typed = ALL_TYPED_FEATURES.find(
       (t) => normalizeLabel(t.label) === normalized,
     );
 
@@ -135,22 +250,27 @@ export function splitFeatures(
 // Admin form -> the lines that are stored, in display order
 export function buildFeatures(
   input: { gender?: string | null; features?: string | null } & Partial<
-    Record<TypedFeatureField, string | null | undefined>
+    Record<AnyFeatureField, string | null | undefined>
   >,
 ): string[] {
   const lines: string[] = [];
   const usedLabels = new Set<string>();
 
-  if (input.gender && GENDER_LABELS[input.gender]) {
-    lines.push(`${GENDER_FEATURE}: ${GENDER_LABELS[input.gender]}`);
-    usedLabels.add(normalizeLabel(GENDER_FEATURE));
-  }
-
-  for (const { field, label } of TYPED_FEATURES) {
-    const value = (input[field] ?? "").trim();
-    if (value) {
-      lines.push(`${label}: ${value}`);
-      usedLabels.add(normalizeLabel(label));
+  for (const group of FEATURE_GROUPS) {
+    for (const item of group.items) {
+      if (item === "gender") {
+        if (input.gender && GENDER_LABELS[input.gender]) {
+          lines.push(`${GENDER_FEATURE}: ${GENDER_LABELS[input.gender]}`);
+          usedLabels.add(normalizeLabel(GENDER_FEATURE));
+        }
+        continue;
+      }
+      const { field, label } = FIELD_INFO[item];
+      const value = (input[field] ?? "").trim();
+      if (value) {
+        lines.push(`${label}: ${value}`);
+        usedLabels.add(normalizeLabel(label));
+      }
     }
   }
 
@@ -166,4 +286,47 @@ export function buildFeatures(
     });
 
   return lines;
+}
+
+export type SpecRow = { label: string; value: string };
+export type SpecGroup = { title: string; rows: SpecRow[] };
+
+// The "مشخصات محصول" table: grouped, in the same order as the admin form.
+// Old free-text lines that match no field go to a last group so nothing is hidden.
+export function getGroupedSpecs(product: {
+  features: string[];
+  gender: string | null;
+}): SpecGroup[] {
+  const features = product.features ?? [];
+  const known = new Set<string>([normalizeLabel(GENDER_FEATURE)]);
+  const groups: SpecGroup[] = [];
+
+  for (const group of FEATURE_GROUPS) {
+    const rows: SpecRow[] = [];
+    for (const item of group.items) {
+      if (item === "gender") {
+        const value =
+          findFeature(features, GENDER_FEATURE) ??
+          (product.gender ? (GENDER_LABELS[product.gender] ?? null) : null);
+        if (value) rows.push({ label: GENDER_FEATURE, value });
+        continue;
+      }
+      const { label } = FIELD_INFO[item];
+      known.add(normalizeLabel(label));
+      const value = findFeature(features, label);
+      if (value) rows.push({ label, value });
+    }
+    if (rows.length) groups.push({ title: group.title, rows });
+  }
+
+  const others: SpecRow[] = [];
+  for (const line of features) {
+    const { label, value } = parseFeature(line);
+    if (!value) continue;
+    if (label && known.has(normalizeLabel(label))) continue;
+    others.push({ label: label ?? "", value });
+  }
+  if (others.length) groups.push({ title: "سایر مشخصات", rows: others });
+
+  return groups;
 }

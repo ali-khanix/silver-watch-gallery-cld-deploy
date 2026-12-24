@@ -64,6 +64,7 @@ const ProductsFilterSidebar = () => {
             { value: "men", label: "مردانه" },
             { value: "women", label: "زنانه" },
             { value: "kids", label: "بچگانه" },
+            { value: "set", label: "ست" },
           ].map((g) => (
             <label
               key={g.value}

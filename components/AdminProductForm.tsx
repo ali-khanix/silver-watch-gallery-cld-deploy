@@ -13,6 +13,9 @@ import { toLatinDigits } from "@/lib/bidi";
 import { cleanImageAlts } from "@/lib/image-alt";
 import {
   TYPED_FEATURES,
+  SPEC_FEATURES,
+  FEATURE_GROUPS,
+  TOP_OF_PAGE_FIELDS,
   splitFeatures,
   buildFeatures,
 } from "@/lib/product-features";
@@ -332,35 +335,111 @@ const AdminProductForm = ({
         )}
       </div>
 
-      <div className="flex flex-col gap-2 rounded-md border bg-zinc-50 p-3">
-        <p className="text-sm font-medium">ویژگی‌های اصلی (بالای صفحه محصول)</p>
-        <p className="text-xs text-zinc-500">
-          «جنسیت» از گزینه جنسیت پایین فرم ساخته می‌شود و نیازی به نوشتن نیست.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {TYPED_FEATURES.map(({ field, label, hint }) => (
-            <label
-              key={field}
-              className="flex flex-col gap-1 text-xs text-zinc-500"
-            >
-              {label}
-              <input
-                placeholder={hint}
-                className="border rounded-md p-2 w-full bg-white text-sm text-zinc-900"
-                {...register(field)}
-              />
-            </label>
-          ))}
+      {/* Specs, in 5 numbered groups. The order here is the order on the product page. */}
+      <div className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-base font-bold">مشخصات محصول</h2>
+          <p className="text-xs text-zinc-500 mt-1">
+            فقط فیلدهای پر شده نمایش داده می‌شوند. موارد دارای برچسب «بالای
+            صفحه» در بالای صفحه محصول هم نشان داده می‌شوند.
+          </p>
         </div>
+        {(() => {
+          let n = 0;
+          return FEATURE_GROUPS.map((group, gi) => (
+            <fieldset
+              key={group.title}
+              className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 sm:p-4"
+            >
+              <legend className="flex items-center gap-2 px-2 text-sm font-bold">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 text-xs text-white">
+                  {gi + 1}
+                </span>
+                {group.title}
+              </legend>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {group.items.map((item) => {
+                  n += 1;
+                  const num = (
+                    <span className="text-zinc-400 tabular-nums">{n}.</span>
+                  );
+                  const top = TOP_OF_PAGE_FIELDS.includes(item) && (
+                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] text-amber-800">
+                      بالای صفحه
+                    </span>
+                  );
+                  if (item === "gender") {
+                    return (
+                      <div
+                        key={item}
+                        className="flex flex-col gap-1 text-xs text-zinc-500"
+                      >
+                        <label
+                          htmlFor="gender"
+                          className="flex items-center gap-1.5"
+                        >
+                          {num} جنسیت {top}
+                        </label>
+                        <select
+                          id="gender"
+                          className="border rounded-md p-2 w-full bg-white text-sm text-zinc-900"
+                          {...register("gender")}
+                          defaultValue={existingProduct?.gender ?? ""}
+                        >
+                          <option value="">بدون جنسیت (اختیاری)</option>
+                          <option value="men">مردانه</option>
+                          <option value="women">زنانه</option>
+                          <option value="kids">بچگانه</option>
+                          <option value="set">ست</option>
+                        </select>
+                      </div>
+                    );
+                  }
+                  const info = [...TYPED_FEATURES, ...SPEC_FEATURES].find(
+                    (x) => x.field === item,
+                  )!;
+                  const wide =
+                    item === "specOtherFeatures" ||
+                    item === "specWarrantyItems";
+                  return (
+                    <div
+                      key={item}
+                      className={`flex flex-col gap-1 text-xs text-zinc-500 ${
+                        wide ? "sm:col-span-2" : ""
+                      }`}
+                    >
+                      <label
+                        htmlFor={item}
+                        className="flex items-center gap-1.5"
+                      >
+                        {num} {info.label} {top}
+                      </label>
+                      <input
+                        id={item}
+                        placeholder={info.hint}
+                        className="border rounded-md p-2 w-full bg-white text-sm text-zinc-900"
+                        {...register(item)}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ));
+        })()}
       </div>
 
-      <textarea
-        placeholder="ویژگی‌های دیگر (هر خط یک ویژگی، مثلا: سری: Premier)"
-        aria-label="ویژگی‌های دیگر"
-        className="border rounded-md p-2 w-full"
-        rows={4}
-        {...register("features")}
-      />
+      {/* Old free-text features that match no field above. Shown only when a product has some, so they are not lost. */}
+      {Boolean(existingProduct && getValues("features")?.trim()) && (
+        <label className="flex flex-col gap-1 text-xs text-zinc-500">
+          ویژگی‌های قدیمی (هر خط یک ویژگی؛ برای حذف، متن را پاک کنید)
+          <textarea
+            className="border rounded-md p-2 w-full text-sm text-zinc-900"
+            rows={4}
+            {...register("features")}
+          />
+        </label>
+      )}
 
       <AdminDescriptionField
         registration={register("description")}
@@ -405,18 +484,6 @@ const AdminProductForm = ({
           />
         </div>
       </div>
-
-      <select
-        aria-label="جنسیت"
-        className="border rounded-md p-2 w-full"
-        {...register("gender")}
-        defaultValue={existingProduct?.gender ?? ""}
-      >
-        <option value="">بدون جنسیت (اختیاری)</option>
-        <option value="men">مردانه</option>
-        <option value="women">زنانه</option>
-        <option value="kids">بچگانه</option>
-      </select>
 
       <div>
         <select
