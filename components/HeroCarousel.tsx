@@ -63,7 +63,7 @@ const HeroCarousel = ({ slides }: { slides: Slide[] }) => {
       onTouchEnd={handleTouchEnd}
     >
       {slide.link ? (
-        <Link href={slide.link} className="block w-full h-full">
+        <Link href={slide.link} className="relative block w-full h-full">
           {content}
         </Link>
       ) : (

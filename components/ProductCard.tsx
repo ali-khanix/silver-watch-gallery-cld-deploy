@@ -59,20 +59,13 @@ const ProductCard = ({ product }: { product: ProductType }) => {
             className="object-cover"
           />
         </Link>
-        <Image
-          width={16}
-          height={16}
-          src={"/icons/watch-logo.svg"}
-          alt=""
-          className="absolute left-1 top-1"
-        />
       </div>
 
       <div className="flex flex-col py-2 gap-2 sm:w-full justify-center sm:block">
         <div className="flex flex-col items-start justify-center gap-1">
-          <h1 className="font-medium text-zinc-700 line-clamp-1">
+          <h3 className="font-medium text-zinc-700 line-clamp-1">
             <LtrText text={product.name} />
-          </h1>
+          </h3>
         </div>
 
         <div className="flex items-center justify-start gap-1 mt-1">
