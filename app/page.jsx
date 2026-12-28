@@ -36,14 +36,52 @@ export default async function Home() {
         alternateName: "Silver Watch Gallery",
         url: "https://silverwatchgallery.com",
         logo: "https://silverwatchgallery.com/logo.png",
+        description:
+          "گالری ساعت سیلور، فروشگاه اینترنتی ساعت در فردیس کرج، عرضه‌کننده انواع ساعت مچی مردانه و زنانه از برندهای معتبر.",
+        postalCode: "3175763886",
         sameAs: [
-          "https://instagram.com/silver_watch_gallery/",
-          "https://instagram.com/silver3_watch_gallery",
+          "https://instagram.com/silverwatch1_/",
           "https://t.me/silverwatchgallery",
         ],
+        email: "silverwatch255@gmail.com",
+        telephone: "+989121497245",
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            telephone: "+989121497245",
+            email: "silverwatch255@gmail.com",
+            areaServed: "IR",
+            availableLanguage: ["Persian"],
+            hoursAvailable: {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Saturday",
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+              ],
+              opens: "09:30",
+              closes: "22:00",
+            },
+          },
+        ],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            "بین کانال و فلکه دوم، نبش خیابان هجدهم، پلاک 1069، فروشگاه ساعت سیلور، صمدی",
+          addressLocality: "فردیس",
+          addressRegion: "البرز",
+          postalCode: "3175763886",
+          addressCountry: "IR",
+        },
       },
       {
         "@type": "Store",
+        "@id": "https://silverwatchgallery.com/#store-central",
         name: "گالری ساعت سیلور - شعبه مرکزی",
         parentOrganization: { "@id": "https://silverwatchgallery.com/#org" },
         image: "https://silverwatchgallery.com/images/hero-1.webp",
@@ -58,6 +96,7 @@ export default async function Home() {
       },
       {
         "@type": "Store",
+        "@id": "https://silverwatchgallery.com/#store-fardis",
         name: "گالری ساعت سیلور - شعبه فردیس",
         parentOrganization: { "@id": "https://silverwatchgallery.com/#org" },
         image: "https://silverwatchgallery.com/images/hero-1.webp",
