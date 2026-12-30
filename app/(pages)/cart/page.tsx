@@ -14,18 +14,7 @@ import { useAuth } from "@/lib/AuthContext";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import LtrText from "@/components/LtrText";
-
-const colorTranslations: Record<string, string> = {
-  blue: "آبی",
-  black: "مشکی",
-  white: "سفید",
-  red: "قرمز",
-  green: "سبز",
-  brown: "قهوه‌ای",
-  gray: "طوسی",
-  gold: "طلایی",
-  silver: "نقره‌ای",
-};
+import { getProductImages } from "@/lib/product-images";
 
 const CartPage = () => {
   const router = useRouter();
@@ -102,13 +91,13 @@ const CartPage = () => {
           <div className="flex flex-col gap-4 bg-zinc-100 rounded-xl p-4">
             {cart.map((item) => (
               <div
-                key={item.id + item.selectedColor}
+                key={item.id}
                 className="flex items-center justify-between border-b border-zinc-200 last:border-b-0 pb-4 last:pb-0"
               >
                 <div className="flex gap-4">
                   <div className="relative w-20 h-20 bg-zinc-200 rounded-lg overflow-hidden shrink-0">
                     <Image
-                      src={item.images?.[item.selectedColor]?.[0] ?? ""}
+                      src={getProductImages(item)[0] ?? ""}
                       fill
                       className="object-contain"
                       alt={item.name}
@@ -118,17 +107,6 @@ const CartPage = () => {
                     <p className="font-medium text-sm">
                       <LtrText text={item.name} />
                     </p>
-                    <div className="flex items-center gap-2 text-sm text-zinc-500">
-                      <span>
-                        رنگ:{" "}
-                        {colorTranslations[item.selectedColor] ||
-                          item.selectedColor}
-                      </span>
-                      <div
-                        className="w-3 h-3 rounded-full"
-                        style={{ backgroundColor: item.selectedColor }}
-                      />
-                    </div>
                     <p className="text-sm text-zinc-500">
                       تعداد: {item.quantity}
                     </p>

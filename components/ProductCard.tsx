@@ -5,41 +5,24 @@ import useCartStore from "@/stores/cartStore";
 import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import NotifyMeButton from "./NotifyMeButton";
 import { toast } from "react-toastify";
 import LtrText from "./LtrText";
-import { colorName } from "@/lib/color-name";
+import { getProductImages } from "@/lib/product-images";
 
 const ProductCard = ({ product }: { product: ProductType }) => {
-  const [productTypes, setProductTypes] = useState({
-    color: product.colors[0],
-  });
-
   const { addToCart } = useCartStore();
 
   const handleAddToCart = () => {
     addToCart({
       ...product,
       quantity: 1,
-      selectedColor: productTypes.color,
     });
 
     toast.success("محصول به کارت اضافه شد");
   };
 
-  function handleProductType({
-    type,
-    value,
-  }: {
-    type: "color" | "";
-    value: string;
-  }) {
-    setProductTypes((prev) => ({
-      ...prev,
-      [type]: value,
-    }));
-  }
+  const image = getProductImages(product)[0];
 
   return (
     <div
@@ -50,15 +33,19 @@ const ProductCard = ({ product }: { product: ProductType }) => {
       <div className="relative aspect-3/4 ">
         <Link href={`/products/${product.slug}`} className="w-full ">
           <Image
-            src={product.images?.[productTypes.color]?.[0] || ""}
-            alt={imageAltFor(
-              product,
-              product.images?.[productTypes.color]?.[0],
-            )}
+            src={image || ""}
+            alt={imageAltFor(product, image)}
             fill
             className="object-cover"
           />
         </Link>
+        <Image
+          width={16}
+          height={16}
+          src={"/icons/watch-logo.svg"}
+          alt=""
+          className="absolute left-1 top-1"
+        />
       </div>
 
       <div className="flex flex-col py-2 gap-2 sm:w-full justify-center sm:block">
@@ -66,24 +53,6 @@ const ProductCard = ({ product }: { product: ProductType }) => {
           <h3 className="font-medium text-zinc-700 line-clamp-1">
             <LtrText text={product.name} />
           </h3>
-        </div>
-
-        <div className="flex items-center justify-start gap-1 mt-1">
-          {product.colors.map((color) => (
-            <button
-              type="button"
-              key={color}
-              className={`p-px rounded-full`}
-              onClick={() => handleProductType({ type: "color", value: color })}
-              aria-label={`نمایش رنگ ${colorName(color)}`}
-              aria-pressed={productTypes.color === color}
-            >
-              <span
-                className="block w-3.5 h-3.5 rounded-full"
-                style={{ backgroundColor: color }}
-              ></span>
-            </button>
-          ))}
         </div>
 
         <div className="flex justify-center items-start sm:mt-4 flex-col gap-4">

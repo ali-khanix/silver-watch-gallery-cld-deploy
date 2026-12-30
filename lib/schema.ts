@@ -38,7 +38,7 @@ export type ProductsType = ProductType[];
 
 export type CartItemType = ProductType & {
   quantity: number;
-  selectedColor: string;
+  selectedColor?: string; // legacy: older carts saved in the browser still have it
 };
 
 export type CartItemsType = CartItemType[];

@@ -11,6 +11,7 @@ import AdminDescriptionField from "@/components/AdminDescriptionField";
 import PriceInput from "@/components/PriceInput";
 import { toLatinDigits } from "@/lib/bidi";
 import { cleanImageAlts } from "@/lib/image-alt";
+import { getProductImages } from "@/lib/product-images";
 import {
   TYPED_FEATURES,
   SPEC_FEATURES,
@@ -61,18 +62,15 @@ const AdminProductForm = ({
   const router = useRouter();
   const isEditMode = Boolean(existingProduct);
 
-  const [variantImages, setVariantImages] = useState<string[][]>(
-    existingProduct
-      ? existingProduct.colors.map(
-          (color) => existingProduct.images[color] || [],
-        )
-      : [[]],
+  // all product images in one list (no colour variants)
+  const [productImages, setProductImages] = useState<string[]>(
+    existingProduct ? getProductImages(existingProduct) : [],
   );
   // alt text per image, keyed by image URL
   const [imageAlts, setImageAlts] = useState<Record<string, string>>(
     existingProduct?.imageAlts ?? {},
   );
-  const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
+  const [uploading, setUploading] = useState(false);
 
   const {
     register,
@@ -99,15 +97,9 @@ const AdminProductForm = ({
           categoryId: existingProduct.categoryId,
           brandId: existingProduct.brandId ?? undefined,
           inStock: existingProduct.inStock,
-          variants: existingProduct.colors.map((color) => ({ color })),
           faqs: existingProduct.faqs ?? [],
         }
-      : { variants: [{ color: "#000000" }], faqs: [] },
-  });
-
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: "variants",
+      : { faqs: [] },
   });
 
   const {
@@ -116,23 +108,10 @@ const AdminProductForm = ({
     remove: removeFaq,
   } = useFieldArray({ control, name: "faqs" });
 
-  const handleAppendVariant = () => {
-    append({ color: "#000000" });
-    setVariantImages((prev) => [...prev, []]);
-  };
-
-  const handleRemoveVariant = (index: number) => {
-    remove(index);
-    setVariantImages((prev) => prev.filter((_, i) => i !== index));
-  };
-
-  const handleFilesSelected = async (
-    index: number,
-    fileList: FileList | null,
-  ) => {
+  const handleFilesSelected = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
 
-    setUploadingIndex(index);
+    setUploading(true);
     try {
       const uploadedUrls: string[] = [];
 
@@ -155,52 +134,30 @@ const AdminProductForm = ({
         uploadedUrls.push(url);
       }
 
-      setVariantImages((prev) => {
-        const next = [...prev];
-        next[index] = [...(next[index] || []), ...uploadedUrls];
-        return next;
-      });
+      setProductImages((prev) => [...prev, ...uploadedUrls]);
     } finally {
-      setUploadingIndex(null);
+      setUploading(false);
     }
   };
 
-  const handleRemoveImage = (variantIndex: number, imageIndex: number) => {
-    const removedUrl = variantImages[variantIndex]?.[imageIndex];
+  const handleRemoveImage = (imageIndex: number) => {
+    const removedUrl = productImages[imageIndex];
     if (removedUrl) {
       setImageAlts((prev) => {
         const { [removedUrl]: _removed, ...rest } = prev;
         return rest;
       });
     }
-    setVariantImages((prev) => {
-      const next = [...prev];
-      next[variantIndex] = next[variantIndex].filter(
-        (_, i) => i !== imageIndex,
-      );
-      return next;
-    });
+    setProductImages((prev) => prev.filter((_, i) => i !== imageIndex));
   };
 
   const onSubmit = async (values: ProductFormValues) => {
-    const emptyVariantIndex = values.variants.findIndex(
-      (_, i) => !variantImages[i] || variantImages[i].length === 0,
-    );
-    if (emptyVariantIndex !== -1) {
-      toast.error(
-        `برای رنگ شماره ${emptyVariantIndex + 1} حداقل یک تصویر آپلود کنید`,
-      );
+    if (productImages.length === 0) {
+      toast.error("حداقل یک تصویر آپلود کنید");
       return;
     }
 
-    const images: Record<string, string[]> = {};
-    const colors: string[] = [];
     const featuresArray = buildFeatures(values);
-
-    values.variants.forEach((v, i) => {
-      images[v.color] = variantImages[i];
-      colors.push(v.color);
-    });
 
     const payload = {
       name: toLatinDigits(values.name),
@@ -210,7 +167,7 @@ const AdminProductForm = ({
       faqs: (values.faqs ?? [])
         .map((q) => ({ question: q.question.trim(), answer: q.answer.trim() }))
         .filter((q) => q.question && q.answer),
-      imageAlts: cleanImageAlts(imageAlts, Object.values(images).flat()),
+      imageAlts: cleanImageAlts(imageAlts, productImages),
       description: values.description,
       features: featuresArray,
       price: values.price,
@@ -219,8 +176,8 @@ const AdminProductForm = ({
       categoryId: values.categoryId,
       brandId: values.brandId,
       inStock: values.inStock,
-      colors,
-      images,
+      colors: [], // colour variants were removed
+      images: { default: productImages },
     };
 
     const url = isEditMode
@@ -246,8 +203,8 @@ const AdminProductForm = ({
       router.push("/admin/products");
       router.refresh();
     } else {
-      reset({ variants: [{ color: "#000000" }], faqs: [] });
-      setVariantImages([[]]);
+      reset({ faqs: [] });
+      setProductImages([]);
       setImageAlts({});
     }
   };
@@ -594,111 +551,73 @@ const AdminProductForm = ({
         موجود در انبار
       </label>
 
-      <div className="flex flex-col gap-4">
-        <p className="font-medium">رنگ ها و تصاویر</p>
-        {fields.map((field, index) => (
-          <div
-            key={field.id}
-            className="flex flex-col gap-3 border rounded-md p-3"
-          >
-            <div className="flex gap-2 items-center">
-              <input
-                type="color"
-                aria-label={`رنگ نوع ${index + 1}`}
-                className="w-12 h-10 border rounded-md shrink-0"
-                {...register(`variants.${index}.color` as const)}
-              />
-              <label className="flex-1 border border-dashed rounded-md p-2 text-sm text-center cursor-pointer hover:bg-zinc-50 flex items-center justify-center gap-2">
-                {uploadingIndex === index ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin" />
-                    در حال آپلود...
-                  </>
-                ) : (
-                  <>
-                    <Upload size={16} />
-                    انتخاب تصویر (چند فایل مجاز است)
-                  </>
-                )}
-                <input
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  className="hidden"
-                  disabled={uploadingIndex === index}
-                  onChange={(e) => handleFilesSelected(index, e.target.files)}
-                />
-              </label>
-              {fields.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => handleRemoveVariant(index)}
-                  className="text-red-500 px-2 shrink-0"
-                >
-                  حذف رنگ
-                </button>
-              )}
-            </div>
+      <div className="flex flex-col gap-3">
+        <p className="font-medium">تصاویر محصول</p>
+        <label className="border border-dashed rounded-md p-2 text-sm text-center cursor-pointer hover:bg-zinc-50 flex items-center justify-center gap-2">
+          {uploading ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              در حال آپلود...
+            </>
+          ) : (
+            <>
+              <Upload size={16} />
+              انتخاب تصویر (چند فایل مجاز است)
+            </>
+          )}
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            className="hidden"
+            disabled={uploading}
+            onChange={(e) => handleFilesSelected(e.target.files)}
+          />
+        </label>
 
-            {variantImages[index]?.length > 0 && (
-              <ul className="flex flex-col gap-2">
-                {variantImages[index].map((url, imgIndex) => (
-                  <li key={url + imgIndex} className="flex items-center gap-2">
-                    <div className="relative w-16 h-16 rounded-md overflow-hidden border shrink-0">
-                      <Image src={url} alt="" fill className="object-cover" />
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveImage(index, imgIndex)}
-                        aria-label={`حذف تصویر ${imgIndex + 1}`}
-                        className="absolute top-0.5 left-0.5 bg-black/60 rounded-full p-0.5"
-                      >
-                        <X
-                          size={12}
-                          className="text-white"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-                    <div className="flex flex-col gap-0.5 grow min-w-0">
-                      <input
-                        value={imageAlts[url] ?? ""}
-                        onChange={(e) =>
-                          setImageAlts((prev) => ({
-                            ...prev,
-                            [url]: e.target.value,
-                          }))
-                        }
-                        maxLength={125}
-                        placeholder="متن جایگزین (Alt) این تصویر"
-                        aria-label={`متن جایگزین تصویر ${imgIndex + 1} رنگ ${index + 1}`}
-                        className="border rounded-md p-2 w-full text-sm"
-                      />
-                      <span className="text-xs text-zinc-500">
-                        {Array.from(imageAlts[url] ?? "").length} / 125 — اگر
-                        خالی بماند نام محصول استفاده می‌شود
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))}
-        {errors.variants?.root && (
-          <p className="text-red-500 text-sm">{errors.variants.root.message}</p>
+        {productImages.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {productImages.map((url, imgIndex) => (
+              <li key={url + imgIndex} className="flex items-center gap-2">
+                <div className="relative w-16 h-16 rounded-md overflow-hidden border shrink-0">
+                  <Image src={url} alt="" fill className="object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveImage(imgIndex)}
+                    aria-label={`حذف تصویر ${imgIndex + 1}`}
+                    className="absolute top-0.5 left-0.5 bg-black/60 rounded-full p-0.5"
+                  >
+                    <X size={12} className="text-white" aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="flex flex-col gap-0.5 grow min-w-0">
+                  <input
+                    value={imageAlts[url] ?? ""}
+                    onChange={(e) =>
+                      setImageAlts((prev) => ({
+                        ...prev,
+                        [url]: e.target.value,
+                      }))
+                    }
+                    maxLength={125}
+                    placeholder="متن جایگزین (Alt) این تصویر"
+                    aria-label={`متن جایگزین تصویر ${imgIndex + 1}`}
+                    className="border rounded-md p-2 w-full text-sm"
+                  />
+                  <span className="text-xs text-zinc-500">
+                    {Array.from(imageAlts[url] ?? "").length} / 125 — اگر خالی
+                    بماند نام محصول استفاده می‌شود
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
-        <button
-          type="button"
-          onClick={handleAppendVariant}
-          className="text-sm underline w-fit"
-        >
-          + افزودن رنگ دیگر
-        </button>
       </div>
 
       <button
         type="submit"
-        disabled={isSubmitting || uploadingIndex !== null}
+        disabled={isSubmitting || uploading}
         className="bg-zinc-950 text-white rounded-md p-2 disabled:opacity-50 mt-2"
       >
         {isEditMode ? "ذخیره تغییرات" : "افزودن محصول"}

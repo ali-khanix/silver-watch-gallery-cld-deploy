@@ -16,16 +16,14 @@ import {
   Truck,
 } from "lucide-react";
 import NotifyMeButton from "./NotifyMeButton";
-import RichDescription from "./RichDescription";
-import ExpandableContent from "./ExpandableContent";
 import LtrText from "./LtrText";
-import ProductTabs from "./ProdcutTabs";
+import ProductTabs, { type ProductTabKey } from "./ProductTabs";
 import {
   getGroupedSpecs,
   getKeyFeatures,
   getWarranty,
 } from "@/lib/product-features";
-import { colorName } from "@/lib/color-name";
+import { getProductImages } from "@/lib/product-images";
 
 const ProductDetail = ({
   product,
@@ -36,19 +34,26 @@ const ProductDetail = ({
   isAdmin?: boolean;
   initialSubscribed?: boolean;
 }) => {
-  const [color, setColor] = useState(product.colors[0]);
   const [activeImage, setActiveImage] = useState(0);
+  const [activeTab, setActiveTab] = useState<ProductTabKey>("specs");
+  const [specsExpanded, setSpecsExpanded] = useState(false);
   const { addToCart } = useCartStore();
 
-  const images = product.images[color] || [];
+  const images = getProductImages(product);
 
-  const handleColorChange = (c: string) => {
-    setColor(c);
-    setActiveImage(0);
+  // «مشاهده همه ویژگی ها»: open the specs tab fully and scroll to it
+  const showAllFeatures = () => {
+    setActiveTab("specs");
+    setSpecsExpanded(true);
+    requestAnimationFrame(() => {
+      document
+        .getElementById("product-tabs")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
 
   const handleAdd = () => {
-    addToCart({ ...product, quantity: 1, selectedColor: color });
+    addToCart({ ...product, quantity: 1 });
     toast.success("محصول به کارت اضافه شد");
   };
 
@@ -144,65 +149,48 @@ const ProductDetail = ({
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 mb-2 leading-tight">
+          <h1 className="text-lg sm:text-xl font-bold text-zinc-900 mb-2 leading-tight">
             <LtrText text={product.name} />
           </h1>
 
           <div className="mb-6" />
 
-          {product.description && (
-            <>
-              <div className="h-px bg-zinc-200 mb-6" />
-              <div className="mb-8">
-                <h2 className="text-sm font-medium text-zinc-900 mb-2">
-                  توضیحات محصول
-                </h2>
-                <ExpandableContent>
-                  <RichDescription
-                    text={product.description}
-                    className="text-zinc-600 leading-8 text-sm"
-                  />
-                </ExpandableContent>
-              </div>
-            </>
-          )}
-
-          {/* COLOR SWATCHES */}
-          <div className="flex items-center gap-2 mb-4">
-            {product.colors.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => handleColorChange(c)}
-                aria-label={`رنگ ${colorName(c)}`}
-                aria-pressed={color === c}
-                className={`w-6 h-6 rounded-full border-2 ${
-                  color === c ? "border-zinc-950" : "border-transparent"
-                }`}
-                style={{ backgroundColor: c }}
-              />
-            ))}
-          </div>
-
           {/* KEY FEATURES: gender, country, warranty, motor type, strap type, case size */}
           {keyFeatures.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6 bg-zinc-100 rounded-2xl p-3">
-              {keyFeatures.map((feature, i) => (
-                <div
-                  key={i}
-                  className="rounded-xl bg-white px-3 py-2 shadow-sm"
-                >
-                  {feature.label && (
-                    <p className="text-xs text-zinc-500 mb-0.5">
-                      {feature.label}
+            <section aria-labelledby="key-features-heading" className="mb-6">
+              <h2
+                id="key-features-heading"
+                className="text-base font-bold text-zinc-900 mb-3"
+              >
+                ویژگی ها
+              </h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-zinc-100 rounded-2xl p-3">
+                {keyFeatures.map((feature, i) => (
+                  <div
+                    key={i}
+                    className="rounded-xl bg-white px-3 py-2 shadow-sm"
+                  >
+                    {feature.label && (
+                      <p className="text-xs text-zinc-500 mb-0.5">
+                        {feature.label}
+                      </p>
+                    )}
+                    <p className="text-sm font-medium text-zinc-800">
+                      {feature.value}
                     </p>
-                  )}
-                  <p className="text-sm font-medium text-zinc-800">
-                    {feature.value}
-                  </p>
-                </div>
-              ))}
-            </div>
+                  </div>
+                ))}
+              </div>
+              {specGroups.length > 0 && (
+                <button
+                  type="button"
+                  onClick={showAllFeatures}
+                  className="mt-3 w-full sm:w-auto rounded-full border border-zinc-300 px-5 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-100 cursor-pointer transition-colors"
+                >
+                  مشاهده همه ویژگی ها
+                </button>
+              )}
+            </section>
           )}
         </div>
 
@@ -307,7 +295,15 @@ const ProductDetail = ({
       </div>
 
       {/* TABS: specs (grouped, first 5 rows) and FAQ */}
-      <ProductTabs specGroups={specGroups} faqs={faqs} />
+      <ProductTabs
+        specGroups={specGroups}
+        description={product.description}
+        faqs={faqs}
+        active={activeTab}
+        onActiveChange={setActiveTab}
+        expanded={specsExpanded}
+        onExpandedChange={setSpecsExpanded}
+      />
     </>
   );
 };

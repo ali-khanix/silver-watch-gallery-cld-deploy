@@ -9,7 +9,7 @@ export const metadata = {
     absolute: "گالری ساعت سیلور | خرید ساعت مچی مردانه و زنانه در فردیس",
   },
   description:
-    "گالری ساعت سیلور در فردیس؛ خرید ساعت مچی مردانه و زنانه از برندهای مختلف. مشاهده قیمت و موجودی، ساعت‌های تخفیف‌دار و ثبت سفارش آنلاین.",
+    "گالری ساعت سیلور در فردیس؛ خرید ساعت مچی مردانه و زنانه از برندهای مختلف. مشاهده قیمت و موجودی، ساعت‌های تخفیف‌ دار و ثبت سفارش آنلاین.",
   alternates: { canonical: "/" },
 };
 
@@ -38,7 +38,6 @@ export default async function Home() {
         logo: "https://silverwatchgallery.com/logo.png",
         description:
           "گالری ساعت سیلور، فروشگاه اینترنتی ساعت در فردیس کرج، عرضه‌کننده انواع ساعت مچی مردانه و زنانه از برندهای معتبر.",
-        postalCode: "3175763886",
         sameAs: [
           "https://instagram.com/silverwatch1_/",
           "https://t.me/silverwatchgallery",
@@ -116,8 +115,37 @@ export default async function Home() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://silverwatchgallery.com/#website",
+
     name: "گالری ساعت سیلور",
+    alternateName: "Silver Watch Gallery",
     url: "https://silverwatchgallery.com",
+
+    description:
+      "فروشگاه اینترنتی گالری ساعت سیلور؛ عرضه‌کننده انواع ساعت مچی مردانه و زنانه از برندهای معتبر با امکان خرید آنلاین و مشاهده مشخصات محصولات.",
+
+    inLanguage: "fa-IR",
+
+    publisher: {
+      "@id": "https://silverwatchgallery.com/#org",
+    },
+
+    about: {
+      "@type": "Thing",
+      name: "ساعت مچی مردانه و زنانه",
+    },
+
+    copyrightHolder: {
+      "@id": "https://silverwatchgallery.com/#org",
+    },
+
+    audience: {
+      "@type": "PeopleAudience",
+      geographicArea: {
+        "@type": "Country",
+        name: "Iran",
+      },
+    },
   };
 
   return (

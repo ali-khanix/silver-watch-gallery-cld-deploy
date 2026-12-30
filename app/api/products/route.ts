@@ -55,7 +55,7 @@ export async function POST(req: Request) {
         faqs: Array.isArray(faqs) && faqs.length ? faqs : Prisma.DbNull,
         price: Number(price),
         offer: offer ? Number(offer) : null,
-        colors,
+        colors: Array.isArray(colors) ? colors : [],
         features,
         images,
         categoryId,

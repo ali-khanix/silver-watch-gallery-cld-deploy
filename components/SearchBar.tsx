@@ -5,6 +5,7 @@ import { Input } from "./ui/input";
 import Image from "next/image";
 import Link from "next/link";
 import LtrText from "@/components/LtrText";
+import { getProductImages } from "@/lib/product-images";
 import { useEffect, useRef, useState } from "react";
 
 type SearchResult = {
@@ -121,7 +122,7 @@ const SearchBar = ({
                 >
                   <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-zinc-100">
                     <Image
-                      src={product.images?.[product.colors[0]]?.[0] || ""}
+                      src={getProductImages(product)[0] || ""}
                       alt={product.name}
                       fill
                       className="object-cover"

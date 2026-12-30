@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { getProductImages } from "@/lib/product-images";
 import { getCurrentUser } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
@@ -7,7 +8,7 @@ export async function POST(req: Request) {
   if (!user) {
     return NextResponse.json(
       { error: "ابتدا وارد حساب کاربری شوید" },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
   ) {
     return NextResponse.json(
       { error: "اطلاعات ارسال ناقص است" },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -33,7 +34,7 @@ export async function POST(req: Request) {
 
   const subtotal = items.reduce(
     (acc: number, item: any) => acc + item.price * item.quantity,
-    0
+    0,
   );
   const total = subtotal;
 
@@ -55,8 +56,8 @@ export async function POST(req: Request) {
           name: item.name,
           price: item.price,
           quantity: item.quantity,
-          color: item.selectedColor,
-          image: item.images?.[item.selectedColor]?.[0] ?? null,
+          color: "", // colors were removed; the column is kept for old orders
+          image: getProductImages(item)[0] ?? null,
         })),
       },
       postalCode: shipping.postalCode,

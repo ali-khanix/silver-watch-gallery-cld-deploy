@@ -1,48 +1,68 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
+import { useId, type KeyboardEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import type { SpecGroup } from "@/lib/product-features";
+import RichDescription from "./RichDescription";
 
 type Faq = { question: string; answer: string };
 
 const VISIBLE_SPEC_ROWS = 5;
 
-// Tabs: «مشخصات محصول» and «پرسش‌های متداول» (the FAQ tab only exists when there are questions).
-// The specs panel shows the first 5 rows and the rest open with a button. Hidden content
-// stays in the page (display:none), so search engines still read it.
+export type ProductTabKey = "specs" | "intro" | "faq";
+
+// Tabs: «مشخصات», «معرفی» (the product description) and «پرسش ها».
+// A tab only exists when it has content. The specs panel shows the first 5 rows and the
+// rest open with a button. Hidden content stays in the page (display:none), so search
+// engines still read it. State is controlled by the parent so «مشاهده همه ویژگی ها»
+// can open the specs tab.
 const ProductTabs = ({
   specGroups,
+  description,
   faqs,
+  active,
+  onActiveChange,
+  expanded,
+  onExpandedChange,
 }: {
   specGroups: SpecGroup[];
+  description: string | null;
   faqs: Faq[];
+  active: ProductTabKey;
+  onActiveChange: (key: ProductTabKey) => void;
+  expanded: boolean;
+  onExpandedChange: (expanded: boolean) => void;
 }) => {
   const baseId = useId();
-  const tabs = [
-    ...(specGroups.length > 0 ? [{ key: "specs", label: "مشخصات محصول" }] : []),
-    ...(faqs.length > 0 ? [{ key: "faq", label: "پرسش‌های متداول" }] : []),
+  const tabs: { key: ProductTabKey; label: string }[] = [
+    ...(specGroups.length > 0
+      ? [{ key: "specs" as const, label: "مشخصات" }]
+      : []),
+    ...(description?.trim() ? [{ key: "intro" as const, label: "معرفی" }] : []),
+    ...(faqs.length > 0 ? [{ key: "faq" as const, label: "پرسش ها" }] : []),
   ];
-  const [active, setActive] = useState(0);
-  const [expanded, setExpanded] = useState(false);
 
   if (tabs.length === 0) return null;
 
-  const current = tabs[Math.min(active, tabs.length - 1)].key;
-  const tabId = (k: string) => `${baseId}-tab-${k}`;
-  const panelId = (k: string) => `${baseId}-panel-${k}`;
+  const activeIndex = Math.max(
+    0,
+    tabs.findIndex((t) => t.key === active),
+  );
+  const current = tabs[activeIndex].key;
+  const tabId = (k: ProductTabKey) => `${baseId}-tab-${k}`;
+  const panelId = (k: ProductTabKey) => `${baseId}-panel-${k}`;
 
   // the page is right-to-left: ArrowLeft goes to the next tab, ArrowRight to the previous
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
     let next = -1;
-    if (e.key === "ArrowLeft") next = (active + 1) % tabs.length;
+    if (e.key === "ArrowLeft") next = (activeIndex + 1) % tabs.length;
     else if (e.key === "ArrowRight")
-      next = (active - 1 + tabs.length) % tabs.length;
+      next = (activeIndex - 1 + tabs.length) % tabs.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = tabs.length - 1;
     if (next === -1) return;
     e.preventDefault();
-    setActive(next);
+    onActiveChange(tabs[next].key);
     document.getElementById(tabId(tabs[next].key))?.focus();
   };
 
@@ -51,7 +71,7 @@ const ProductTabs = ({
   let rowIndex = 0;
 
   return (
-    <div className="mx-3 sm:mx-0 mt-12 lg:mt-16">
+    <div id="product-tabs" className="mx-3 sm:mx-0 mt-12 lg:mt-16 scroll-mt-24">
       <div className="max-w-xl mx-auto border border-zinc-200 rounded-2xl p-4 sm:p-6">
         <div
           role="tablist"
@@ -59,7 +79,7 @@ const ProductTabs = ({
           className="flex gap-6 border-b border-zinc-200 mb-4"
         >
           {tabs.map((t, i) => {
-            const selected = i === active;
+            const selected = i === activeIndex;
             return (
               <button
                 key={t.key}
@@ -69,7 +89,7 @@ const ProductTabs = ({
                 aria-selected={selected}
                 aria-controls={panelId(t.key)}
                 tabIndex={selected ? 0 : -1}
-                onClick={() => setActive(i)}
+                onClick={() => onActiveChange(t.key)}
                 onKeyDown={onKeyDown}
                 className={`-mb-px pb-3 text-base font-bold border-b-2 cursor-pointer transition-colors ${
                   selected
@@ -134,7 +154,7 @@ const ProductTabs = ({
             {hiddenCount > 0 && (
               <button
                 type="button"
-                onClick={() => setExpanded((v) => !v)}
+                onClick={() => onExpandedChange(!expanded)}
                 aria-expanded={expanded}
                 className="mt-4 flex items-center gap-1 text-sm font-medium text-zinc-900 cursor-pointer hover:text-zinc-600"
               >
@@ -146,6 +166,20 @@ const ProductTabs = ({
                 />
               </button>
             )}
+          </div>
+        )}
+
+        {description?.trim() && (
+          <div
+            role="tabpanel"
+            id={panelId("intro")}
+            aria-labelledby={tabId("intro")}
+            hidden={current !== "intro"}
+          >
+            <RichDescription
+              text={description}
+              className="text-zinc-600 leading-8 text-sm"
+            />
           </div>
         )}
 

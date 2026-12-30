@@ -71,8 +71,7 @@ export default async function AdminOrderDetailPage({ params }: Props) {
                 <LtrText text={item.name} />
               </p>
               <p className="text-xs text-zinc-500">
-                رنگ: {item.color} &middot; {item.quantity} عدد &middot;{" "}
-                {item.price.toLocaleString()} تومان
+                {item.quantity} عدد &middot; {item.price.toLocaleString()} تومان
               </p>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import LtrText from "@/components/LtrText";
+import { getProductImages } from "@/lib/product-images";
 
 type ShoppingCartIconProps = {
   size?: number;
@@ -49,13 +50,13 @@ const ShoppingCartIcon = ({ size = 28, className }: ShoppingCartIconProps) => {
               <div className="flex flex-col">
                 {recentItems.map((item) => (
                   <Link
-                    key={`${item.id}-${item.selectedColor}`}
+                    key={item.id}
                     href={`/products/${item.slug}`}
                     className="flex items-center gap-3 p-3 hover:bg-zinc-50 transition-colors border-b last:border-b-0 border-zinc-100"
                   >
                     <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-zinc-100">
                       <Image
-                        src={item.images?.[item.selectedColor]?.[0] ?? ""}
+                        src={getProductImages(item)[0] ?? ""}
                         fill
                         className="object-contain"
                         alt={item.name}

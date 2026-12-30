@@ -129,8 +129,8 @@
 
 /*
  * Keyboard focus indicator (WCAG 2.4.7 / 2.4.11).
- * Unlayered on purpose so it wins over component utilities such as `outline-none`.
- * The outline is drawn OUTSIDE the element (offset), so the colour is chosen for the
+ * Unaltered on purpose so it wins over component utilities such as `outline-none`.
+ * The outline is drawn OUTSIDE the element (offset), so the color is chosen for the
  * surface around the control:
  *   light surfaces -> blue-600, dark surfaces (navbar, footer, ...) -> blue-400.
  * Mark any other dark container with `data-focus-surface="dark"` (or the `.focus-dark` class).

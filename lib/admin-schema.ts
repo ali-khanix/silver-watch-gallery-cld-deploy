@@ -68,13 +68,6 @@ export const productFormSchema = z.object({
       }),
     )
     .optional(),
-  variants: z
-    .array(
-      z.object({
-        color: z.string().min(1, "کد رنگ الزامی است"),
-      }),
-    )
-    .min(1, "حداقل یک رنگ و تصویر اضافه کنید"),
 });
 
 export type ProductFormInput = z.input<typeof productFormSchema>;

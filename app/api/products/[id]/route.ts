@@ -71,7 +71,7 @@ export async function PUT(
         price: Number(price),
         offer: offer ? Number(offer) : null,
         gender: gender || null,
-        colors,
+        colors: Array.isArray(colors) ? colors : [],
         features,
         images,
         categoryId,
